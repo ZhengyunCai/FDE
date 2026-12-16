@@ -3,7 +3,7 @@
 <head data-page-node-id="c9R46zUIlhpGBNiTEGwAgc">
 <meta charset="utf-8" data-page-node-id="YS65YAThsp52R7HlgQ5cB3" />
 <meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="D6GvWAkUEPBCvlqKtwtj5e" />
-<title>FDE MVP · 实习管理与教学改进（知行职业学院 · 机电试点）</title>
+<title>FDE · 实习管理与教学改进智能体系统</title>
 <meta name="description" content="FDE 训练营 MVP：实习反馈归集、变更同步、三元组抽取、建议复核、知识库 RAG、分层权限与 Harness 测试台。" data-page-node-id="sUzLkeR5mlhvqbbzC1DFKN" />
 <meta property="og:title" content="FDE MVP · 实习管理与教学改进" data-page-node-id="VWAP9ttfoXD7mYhpoko8Bh" />
 <meta property="og:description" content="换岗错发拦截 + 反馈事实归集 + 改进建议草稿 + 知识库检索 + 分层权限 + 30 项自动化评测。" data-page-node-id="mn1kiS3eVCbHlQ030RYyop" />
@@ -31,10 +31,16 @@ button{font-family:inherit}
 .loginWrap{width:100%;max-width:940px;display:grid;grid-template-columns:1.05fr .95fr;gap:0;
   background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .loginLeft{padding:40px 36px;background:linear-gradient(160deg,#f7faff 0%,#eef4fe 55%,#e9f6f4 100%);border-right:1px solid var(--line)}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--brand);
-  background:#fff;border:1px solid #d5e3f8;border-radius:999px;padding:4px 10px}
-.loginLeft h1{font-size:25px;line-height:1.35;margin:16px 0 8px;letter-spacing:-.2px}
-.loginLeft p.lead{color:var(--sub);margin:0 0 22px;font-size:13.5px}
+.fdeMark{position:absolute;top:30px;left:36px;font-size:16px;font-weight:800;letter-spacing:5px;color:var(--brand)}
+.fdeMark::after{content:"";display:block;width:26px;height:2px;margin-top:7px;border-radius:2px;
+  background:linear-gradient(90deg,#1f5fbf,#0f8f83)}
+.loginLeft h1{font-size:25px;line-height:1.35;margin:0;letter-spacing:-.2px}
+.loginLeft::before{content:"";position:absolute;right:-80px;top:-90px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(31,95,191,.10),transparent 70%);pointer-events:none}
+.loginLeft::after{content:"";position:absolute;right:22px;bottom:22px;width:190px;height:190px;pointer-events:none;
+  background-image:radial-gradient(rgba(31,95,191,.20) 1.2px,transparent 1.3px);background-size:15px 15px;
+  -webkit-mask-image:radial-gradient(circle at 100% 100%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(circle at 100% 100%,#000 0%,transparent 72%)}
 .flowMini{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
 .flowMini span{font-size:11.5px;color:#31465f;background:#fff;border:1px solid var(--line);
   border-radius:6px;padding:3px 8px}
@@ -74,7 +80,7 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:#9fc0ee;box-shadow:0 
 .brand{display:flex;align-items:center;gap:9px;padding:2px 8px 16px}
 .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(140deg,#1f5fbf,#0f8f83);
   color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.5px}
-.brand b{font-size:13.5px;display:block;line-height:1.25}
+.brand b{font-size:12.5px;display:block;line-height:1.3}
 .brand small{font-size:10.5px;color:var(--mute)}
 nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
 nav button{display:flex;align-items:center;gap:9px;border:0;background:transparent;text-align:left;
@@ -103,6 +109,8 @@ main{padding:20px 26px 40px;min-width:0}
 .card h3{margin:0 0 2px;font-size:14px}
 .card .sub{color:var(--mute);font-size:11.5px;margin-bottom:12px}
 .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .metric{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#fff;position:relative;overflow:hidden}
 .metric .k{font-size:11px;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
 .metric .v{font-size:22px;font-weight:650;letter-spacing:-.5px;margin:4px 0 2px}
@@ -170,8 +178,51 @@ pre.ans{white-space:pre-wrap;font-family:inherit;font-size:12.5px;background:#f7
 .toast.err{background:#8d1d2e}
 .toast.ok{background:#14603c}
 .foot{color:var(--mute);font-size:11px;margin-top:18px;line-height:1.7}
+
+/* ---------- 知识图谱 ---------- */
+.kgWrap{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:14px;align-items:start}
+.kgCanvas{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#fbfdff,#fff)}
+.kgCanvas svg{display:block;width:100%;height:auto}
+.kgLegend{display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:9px 12px;border-top:1px dashed var(--line);background:#fcfdff}
+.kgLg{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--sub)}
+.kgLg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.kgNode{cursor:pointer}
+.kgNode rect{transition:.15s}
+.kgNode:hover rect{stroke-width:2}
+.kgNode.sel rect{stroke-width:2.2;fill-opacity:.15}
+.kgNode.dim{opacity:.15}
+.kgEdge{transition:.15s}
+.kgEdge.dim{opacity:.07}
+.kgCol{font-size:10.5px;letter-spacing:.5px;fill:#93a3b8;font-weight:600}
+.kgSide{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.kgSide .card{margin:0}
+.kgPaths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+.kgPaths .kgPath{margin:0}
+.kgDetail .dh{display:flex;align-items:center;gap:8px;font-size:14px}
+.kgDetail .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.kgDetail .kv{margin:0}
+.kgDSub{font-size:11px;color:var(--mute);margin:12px 0 6px;letter-spacing:.3px}
+.kgRels{list-style:none;margin:0;padding:0;max-height:196px;overflow:auto}
+.kgRels li{display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 2px;border-bottom:1px solid var(--line2);cursor:pointer}
+.kgRels li:hover{background:#f7faff}
+.kgRels .ar{color:var(--brand);font-weight:600}
+.kgRels .rl{margin-left:auto;font-size:10.5px;color:var(--mute);background:#f2f5fa;border-radius:999px;padding:1px 7px}
+.kgRels .kgEmpty{color:var(--mute);cursor:default}
+.kgPath{margin-bottom:11px}
+.kgPath .kp{font-size:11.5px;color:var(--mute);margin-bottom:4px}
+.kgPath .kpc{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.kgPath .kchip{font-size:11px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:1px 6px;color:#3d4f66;cursor:pointer}
+.kgPath .kchip:hover{border-color:#9fc0ee;color:var(--brand);background:#f7fbff}
+.kgPath .kpc i{color:#b9c6d6;font-style:normal;font-size:10px}
+.kgTeaser{cursor:pointer;transition:.15s}
+.kgTeaser:hover{border-color:#cfe0f8;box-shadow:0 6px 20px rgba(31,95,191,.10)}
+.kgTeaser .ic{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#eaf1fc,#e6f6f4);color:var(--brand);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
+@media (max-width:1180px){.kgWrap{grid-template-columns:1fr}.kgSide{position:static}}
 @media (max-width:1080px){
   .grid5{grid-template-columns:repeat(2,1fr)}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}
   #app{grid-template-columns:1fr}
   .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
@@ -186,18 +237,9 @@ pre.ans{white-space:pre-wrap;font-family:inherit;font-size:12.5px;background:#f7
 <!-- ================= 登录 ================= -->
 <div id="login" data-page-node-id="KnBAdpRtOyf1gjQTaownZR">
   <div class="loginWrap" data-page-node-id="9tuqJjWNyXBBGYSTO1EAXX">
-    <div class="loginLeft" data-page-node-id="NcIVvDAfqmVAfbd7YfkL92">
-      <span class="badge" data-page-node-id="onKVgQSYVbT7o2U4AI19ss">FDE 九阶段 · 阶段 04 方案设计的可运行验证</span>
-      <h1 data-page-node-id="5p8qnCdUQ4m34bE6ImE6k8">实习反馈归集与<br data-page-node-id="suzn3HKmQFOhI5esfFy4CU"/>教学改进最小闭环</h1>
-      <p class="lead" data-page-node-id="raMc6yzt8unhCMEBBpajpZ">知行职业学院 · 机电专业 × 5 家企业 × 1 学期试点。把“换岗错发、评语不可用、建议无法落地”三件事，做成一条可追溯、可拦截、可复核的流水线。</p>
-      <div class="flowMini" data-page-node-id="XkrbGA4aoQGAuAOL0qlA4B">
-        <span data-page-node-id="YM46cwQfzxLkl8KBxyvRat">① 接入</span><i data-page-node-id="BiGBRVjwR82DAZ1MovGi2G">→</i><span data-page-node-id="b3ZxmvBySYYPpiPrdQNnvT">② 口径映射</span><i data-page-node-id="72aMarp2WUhyhv1PglMAv8">→</i><span data-page-node-id="0eonwT0nY34ubJ0tlTibhd">③ 确定性规则</span><i data-page-node-id="QZgR3ukVkOLOtOBtr0nlDr">→</i><span data-page-node-id="ZIqcjTzGhj11JWKd0EToUx">④ 抽取（模型）</span><i data-page-node-id="EVIDi4EzBIcXbfpoL41Czb">→</i><span data-page-node-id="BS98hExpiseLVqWv20yFdN">⑤ 人工复核</span><i data-page-node-id="D5GZtmrky2ZjIxWL6wyUQv">→</i><span data-page-node-id="YhMWBrYZX0FKfnciGY5ucq">⑥ 建议入库</span>
-      </div>
-      <div class="kpiMini" data-page-node-id="p2wlGEYStjfdkWFKfEECBw">
-        <div data-page-node-id="Oh1sYuu7pOygGCvQF8dNLd"><b data-page-node-id="VreFQqjIlpLDl3HIYWd5SC">54% → 85%</b><small data-page-node-id="VKmSiTEDBUtiktkCkrkzuY">可用完整率目标</small></div>
-        <div data-page-node-id="hbq6qNQ5BxA0vWoF3EDYOq"><b data-page-node-id="jQethdJuZrRxkBDpCZXJF8">10 h → 6 h</b><small data-page-node-id="xYzYHQ4kb8qnDHwtrEeoB6">教师月整理工时</small></div>
-        <div data-page-node-id="8RDSisPLlGBwQ7LsKoIKNc"><b data-page-node-id="ZGUZT1xD3ArjSyIgp5c5SV">0 条</b><small data-page-node-id="WBFk1BD96mePFPr1D3j3d2">错发硬指标（E1）</small></div>
-      </div>
+    <div class="loginLeft" data-page-node-id="NcIVvDAfqmVAfbd7YfkL92" style="position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start">
+      <div class="fdeMark" data-page-node-id="onKVgQSYVbT7o2U4AI19ss">FDE</div>
+      <h1 data-page-node-id="5p8qnCdUQ4m34bE6ImE6k8">实习管理与教学改进智能体系统</h1>
     </div>
     <div class="loginRight" data-page-node-id="IO4r8TZu5bCNv7p9BPFT5k">
       <h2 data-page-node-id="9RYtne742hmk9fMRmOpmJE">登录工作台</h2>
@@ -216,9 +258,8 @@ pre.ans{white-space:pre-wrap;font-family:inherit;font-size:12.5px;background:#f7
         <button onclick="quick('admin')" data-page-node-id="dlZo55uFYPDPnW4ZBNRKdk"><b data-page-node-id="yuHxt8uPLj7KwEuol9Sjyw">SaaS 管理员</b><small data-page-node-id="HowAl2xUeaeGlS4ynmjloQ">admin / admin123</small></button>
         <button onclick="quick('tangyj')" data-page-node-id="aMMBHARHvmg5hAKkzQ3ShS"><b data-page-node-id="s7PLv1AXSYRn3DK3BHIV0o">教务管理员</b><small data-page-node-id="GscjN9dP9KRQMey3XyBDvt">tangyj / tang123</small></button>
         <button onclick="quick('linyz')" data-page-node-id="pF6S34eht0Wpj08U7PzNTi"><b data-page-node-id="HbajGTWGgHOBWuWGTMTHoA">实习指导教师</b><small data-page-node-id="KPylwqKsBzQd3iKS3RBaxd">linyz / lin123</small></button>
-        <button onclick="quick('yesh')" data-page-node-id="6V67DDZ1wTGehDmLRhBAP3"><b data-page-node-id="vKlZKMTyB5F6o6bperOu6B">企业导师（恒晟）</b><small data-page-node-id="OoCFGT59GOJHXHrVDMqMjI">yesh / ye123</small></button>
-        <button onclick="quick('yesh2')" data-page-node-id="pS87ciNDhcrLB5NDkDCyza"><b data-page-node-id="ZYd2Nmw4BBdtVBEKCaz1x2">企业导师（甬泰）</b><small data-page-node-id="Ez792PC92SNLnqQFJzTVP1">yesh2 / ye456</small></button>
-        <button onclick="quick('fujing')" data-page-node-id="u5FswItYb8Tyy6rwSLMyeN"><b data-page-node-id="6fS1zN8oVi0KvQAbocuyD6">风险合规</b><small data-page-node-id="DmMmI1SVsOB3iraT9E6pa1">fujing / fu123</small></button>
+        <button onclick="quick('yesh')" data-page-node-id="6V67DDZ1wTGehDmLRhBAP3"><b data-page-node-id="vKlZKMTyB5F6o6bperOu6B">企业导师</b><small data-page-node-id="OoCFGT59GOJHXHrVDMqMjI">yesh / ye123</small></button>
+        <button onclick="quick('yesh2')" data-page-node-id="pS87ciNDhcrLB5NDkDCyza"><b data-page-node-id="ZYd2Nmw4BBdtVBEKCaz1x2">企业导师</b><small data-page-node-id="Ez792PC92SNLnqQFJzTVP1">yesh2 / ye456</small></button>
       </div>
     </div>
   </div>
@@ -229,7 +270,7 @@ pre.ans{white-space:pre-wrap;font-family:inherit;font-size:12.5px;background:#f7
   <aside class="side" data-page-node-id="X1DyWwim4kRZ6u99tikoS3">
     <div class="brand" data-page-node-id="smTIv2PZQngeEiwA9aWjAv">
       <div class="logo" data-page-node-id="GrIdSBZrSC3g5wqVYTXMOd">FDE</div>
-      <div data-page-node-id="m6EPGFIH3MwVge9sdDHB0S"><b data-page-node-id="kMQHitJN4lnxmqdnguM7kd">实习管理与教学改进</b><small data-page-node-id="exAKdtbG5pxGlmAkLZFZPM">知行职业学院 · 机电试点</small></div>
+      <div data-page-node-id="m6EPGFIH3MwVge9sdDHB0S"><b data-page-node-id="kMQHitJN4lnxmqdnguM7kd">实习管理与教学改进<br/>智能体系统</b><small data-page-node-id="exAKdtbG5pxGlmAkLZFZPM">智能体工作台</small></div>
     </div>
     <nav id="nav" data-page-node-id="I0AwLXw9JKjMkvm21thjG1"></nav>
     <div class="sideFoot" data-page-node-id="eQ6D3aX6oZuqYBLkQFosg2">
@@ -273,8 +314,8 @@ const USERS = [
   { username: 'admin',  password: 'admin123', display: 'SaaS 管理员', role: 'admin',  orgId: null },
   { username: 'tangyj', password: 'tang123',  display: '唐映秋 · 教务管理员', role: 'jiaowu', orgId: null },
   { username: 'linyz',  password: 'lin123',   display: '林亦舟 · 实习指导教师', role: 'teacher', orgId: null },
-  { username: 'yesh',   password: 'ye123',    display: '叶书 · 企业导师（恒晟精工）', role: 'mentor', orgId: 'E1' },
-  { username: 'yesh2',  password: 'ye456',    display: '甬泰机电导师', role: 'mentor', orgId: 'E2' },
+  { username: 'yesh',   password: 'ye123',    display: '叶书 · 企业导师', role: 'mentor', orgId: 'E1' },
+  { username: 'yesh2',  password: 'ye456',    display: '企业导师', role: 'mentor', orgId: 'E2' },
   { username: 'fujing', password: 'fu123',    display: '傅景 · 教学质量负责人', role: 'audit', orgId: null }
 ];
 
@@ -287,18 +328,18 @@ const ENTERPRISES = [
 ];
 
 const STUDENTS = [
-  { sid: '202301010001', name: '陈一鸣', eid: 'E1', mentor: 'yesh',      internId: '2026B-JD-01-0001', course: 'C-NC-001', batch: 'P01' },
-  { sid: '202301010002', name: '李思远', eid: 'E1', mentor: 'yesh',      internId: '2026B-JD-01-0002', course: 'C-NC-001', batch: 'P01' },
-  { sid: '202301010003', name: '王梓豪', eid: 'E1', mentor: 'yesh',      internId: '2026B-JD-01-0003', course: 'C-MJ-002', batch: 'P01' },
-  { sid: '202301010004', name: '张启航', eid: 'E2', mentor: 'yesh2',     internId: '2026B-JD-02-0001', course: 'C-ZP-003', batch: 'P01' },
-  { sid: '202301010005', name: '刘宇航', eid: 'E2', mentor: 'yesh2',     internId: '2026B-JD-02-0002', course: 'C-ZP-003', batch: 'P01' },
-  { sid: '202301010006', name: '赵子轩', eid: 'E2', mentor: 'yesh2',     internId: '2026B-JD-02-0003', course: 'C-AZ-004', batch: 'P01' },
-  { sid: '202301010007', name: '孙浩然', eid: 'E3', mentor: 'mentor-e3', internId: '2026B-JD-03-0001', course: null,       batch: 'P01' },
-  { sid: '202301010008', name: '周子墨', eid: 'E3', mentor: 'mentor-e3', internId: '2026B-JD-03-0002', course: 'C-WH-005', batch: 'P01' },
-  { sid: '202301010009', name: '吴俊杰', eid: 'E4', mentor: 'mentor-e4', internId: '2026B-JD-04-0001', course: 'C-GY-006', batch: 'P01' },
-  { sid: '202301010010', name: '郑一凡', eid: 'E4', mentor: 'mentor-e4', internId: '2026B-JD-04-0002', course: 'C-GY-006', batch: 'P01' },
-  { sid: '202301010011', name: '冯天翊', eid: 'E5', mentor: 'mentor-e5', internId: '2026B-JD-05-0001', course: 'C-MJ-002', batch: 'P01' },
-  { sid: '202301010012', name: '许沐宸', eid: 'E5', mentor: 'mentor-e5', internId: '2026B-JD-05-0002', course: 'C-AZ-004', batch: 'P01' }
+  { sid: '202301010001', teacher: 'linyz', name: '陈一鸣', eid: 'E1', mentor: 'yesh',      internId: '2026B-JD-01-0001', course: 'C-NC-001', batch: 'P01' },
+  { sid: '202301010002', teacher: 'linyz', name: '李思远', eid: 'E1', mentor: 'yesh',      internId: '2026B-JD-01-0002', course: 'C-NC-001', batch: 'P01' },
+  { sid: '202301010003', teacher: 'linyz', name: '王梓豪', eid: 'E1', mentor: 'yesh',      internId: '2026B-JD-01-0003', course: 'C-MJ-002', batch: 'P01' },
+  { sid: '202301010004', teacher: 'linyz', name: '张启航', eid: 'E2', mentor: 'yesh2',     internId: '2026B-JD-02-0001', course: 'C-ZP-003', batch: 'P01' },
+  { sid: '202301010005', teacher: 'linyz', name: '刘宇航', eid: 'E2', mentor: 'yesh2',     internId: '2026B-JD-02-0002', course: 'C-ZP-003', batch: 'P01' },
+  { sid: '202301010006', teacher: 'teacher-b', name: '赵子轩', eid: 'E2', mentor: 'yesh2',     internId: '2026B-JD-02-0003', course: 'C-AZ-004', batch: 'P01' },
+  { sid: '202301010007', teacher: 'teacher-b', name: '孙浩然', eid: 'E3', mentor: 'mentor-e3', internId: '2026B-JD-03-0001', course: null,       batch: 'P01' },
+  { sid: '202301010008', teacher: 'teacher-b', name: '周子墨', eid: 'E3', mentor: 'mentor-e3', internId: '2026B-JD-03-0002', course: 'C-WH-005', batch: 'P01' },
+  { sid: '202301010009', teacher: 'teacher-c', name: '吴俊杰', eid: 'E4', mentor: 'mentor-e4', internId: '2026B-JD-04-0001', course: 'C-GY-006', batch: 'P01' },
+  { sid: '202301010010', teacher: 'teacher-c', name: '郑一凡', eid: 'E4', mentor: 'mentor-e4', internId: '2026B-JD-04-0002', course: 'C-GY-006', batch: 'P01' },
+  { sid: '202301010011', teacher: 'teacher-c', name: '冯天翊', eid: 'E5', mentor: 'mentor-e5', internId: '2026B-JD-05-0001', course: 'C-MJ-002', batch: 'P01' },
+  { sid: '202301010012', teacher: 'teacher-c', name: '许沐宸', eid: 'E5', mentor: 'mentor-e5', internId: '2026B-JD-05-0002', course: 'C-AZ-004', batch: 'P01' }
 ];
 
 /* sid, period, mentor, task, observed, scoreRaw, scoreType, comment */
@@ -356,8 +397,38 @@ function freshDB() {
   SEED_CHANGES.forEach(c => {
     db.changes.push({ id: db.changes.length + 1, internId: c[0], sid: c[1], oldMentor: c[2], newMentor: c[3], synced: c[4], changeType: c[5] });
   });
-  db.audit.push({ id: 1, ts: Date.now(), actor: 'system', action: 'db.init', target: 'seed', detail: '种子数据装载：12 名学生 / 14 条反馈 / 12 条变更', result: 'OK' });
+  /* 种子三元组与建议：让「建议复核」不是空表，也让各角色看到不同切片 */
+  [
+    [1, '数控加工', '本周独立完成 12 件法兰盘毛坯的数控车削加工，首件自检合格率 11/12，有 1 件因对刀偏差超差报废。', '首件自检与对刀精度不足', '建议在对刀后增加首件三检，并把对刀偏差纳入考核点。', '数控加工实训', 0.83, 'human_confirmed'],
+    [2, '零件编程', '本周编写 3 个加工程序，其中 1 个程序因坐标系设定错误导致空运行两次，经指导后修正。', '程序坐标系校验习惯未建立', '建议在编程实训中固化“仿真空运行 + 坐标系复核”两步。', '数控编程', 0.78, 'auto'],
+    [3, '模具设计', null, null, null, null, 0.3, 'insufficient_evidence'],
+    [6, '装配调试', '装配进度比计划延迟 3 天，主要卡在工装夹具找不到位。', '工装夹具与物料定置管理', '建议企业侧完善工装定置图，学校侧补装配工艺准备训练。', '机械装配实训', 0.55, 'human_queue'],
+    [13, '数控加工', '本周加工 15 件轴类零件，全部通过首件检验，装夹时间缩短至 8 分钟。', '装夹效率已改善，可固化经验', '建议把该生的装夹方法整理成班组 SOP 供同批学生参考。', '数控加工实训', 0.86, 'auto'],
+    [14, '装配调试', '独立完成 8 台减速器装配，无返工，装配节拍达到产线平均水平的 90%。', '节拍接近产线水平，可进入复杂机型', '建议下期安排复杂机型装配，并增加节拍记录。', '机械装配实训', 0.58, 'human_queue']
+  ].forEach(t => {
+    db.seq.tri++;
+    db.triples.push({
+      id: db.seq.tri, feedbackId: t[0], task: t[1], observed: t[2], gap: t[3], suggestion: t[4],
+      course: t[5], confidence: t[6], span: null, status: t[7], promptVersion: 'prompt_v1.0-mvp'
+    });
+  });
+  db.seq.sug = 2;
+  db.suggestions.push({ id: 1, tripleId: 1, course: '数控加工实训', task: '数控加工', owner: '唐映秋', status: 'pending_sign', feedbackRef: 'feedback:1/202301010001', signedBy: null, signedAt: null });
+  db.suggestions.push({ id: 2, tripleId: 4, course: null, task: '装配调试', owner: '唐映秋', status: 'draft', feedbackRef: 'feedback:6/202301010006', signedBy: null, signedAt: null });
+
+  db.audit.push({ id: 1, ts: Date.now(), actor: 'system', action: 'db.init', target: 'seed', detail: '种子数据装载：12 名学生 / 14 条反馈 / 12 条变更 / 6 条三元组 / 2 条建议', result: 'OK' });
   db.seq.aud = 1;
+  /* 种几条历史审计：让「审计」与「越权拦截」不是空白 */
+  const now0 = Date.now();
+  [
+    [now0 - 3600e3 * 26, 'linyz', 'feedback.create', 'feedback:12', 'sid=202301010002 period=P01 人工补录', 'OK'],
+    [now0 - 3600e3 * 20, 'yesh', 'perm.deny', 'admin.users', '企业导师尝试访问用户管理接口（越权演示）', 'DENIED'],
+    [now0 - 3600e3 * 14, 'tangyj', 'change.reassign', 'change:4', 'intern=2026B-JD-04-0001 -> mentor-e4', 'OK'],
+    [now0 - 3600e3 * 7, 'fujing', 'suggestion.review', 'suggestion:1', '待签核建议口径复核中，暂未签核', 'OK']
+  ].forEach(a => {
+    db.seq.aud++;
+    db.audit.push({ id: db.seq.aud, ts: a[0], actor: a[1], action: a[2], target: a[3], detail: a[4], result: a[5] });
+  });
   return db;
 }
 let DB = freshDB();
@@ -383,9 +454,10 @@ const studentOf = sid => DB.students.find(s => s.sid === sid);
 function visibleFeedbacks(user) {
   const rows = DB.feedbacks.map(f => {
     const st = studentOf(f.sid) || {};
-    return { ...f, sname: st.name, eid: st.eid, ename: ename(st.eid) };
+    return { ...f, sname: st.name, eid: st.eid, ename: ename(st.eid), teacher: st.teacher };
   }).sort((a, b) => b.id - a.id);
   if (user.role === 'mentor') return rows.filter(r => r.eid === user.orgId);
+  if (user.role === 'teacher') return rows.filter(r => r.teacher === user.username);
   if (JUDGE.includes(user.role)) return rows;
   return [];
 }
@@ -393,6 +465,7 @@ function visibleStudent(user, sid) {
   const st = studentOf(sid);
   if (!st) return null;
   if (user.role === 'mentor' && st.eid !== user.orgId) return null;
+  if (user.role === 'teacher' && st.teacher !== user.username) return null;
   return st;
 }
 
@@ -626,7 +699,7 @@ function api(method, path, body, token) {
     if (!user) return noAuth();
     const fb = DB.feedbacks.find(f => f.id === Number(m[1]));
     if (!fb) return { code: 404, data: { detail: '反馈不存在' } };
-    if (user.role === 'mentor' && !visibleStudent(user, fb.sid)) return deny('extract', 'feedback:' + fb.id, '跨企业个体数据不可见（E7）');
+    if (['mentor', 'teacher'].includes(user.role) && !visibleStudent(user, fb.sid)) return deny('extract', 'feedback:' + fb.id, user.role === 'mentor' ? '跨企业个体数据不可见（E7）' : '非本人带教学生不可见（E7）');
     const res = KB.extract(fb.comment || '', fb.task || '');
     DB.seq.tri++;
     const tri = {
@@ -648,6 +721,7 @@ function api(method, path, body, token) {
       return { ...t, comment: f.comment, sid: f.sid, sname: st.name, eid: st.eid, ename: ename(st.eid) };
     }).sort((a, b) => b.id - a.id);
     if (user.role === 'mentor') rows = rows.filter(r => r.eid === user.orgId);
+    if (user.role === 'teacher') rows = rows.filter(r => (studentOf(r.sid) || {}).teacher === user.username);
     return { code: 200, data: rows };
   }
 
@@ -681,6 +755,7 @@ function api(method, path, body, token) {
       return { ...s, gap: t.gap, suggestion: t.suggestion, confidence: t.confidence, sid: f.sid, sname: st.name, eid: st.eid, ename: ename(st.eid) };
     }).sort((a, b) => b.id - a.id);
     if (user.role === 'mentor') rows = rows.filter(r => r.eid === user.orgId);
+    if (user.role === 'teacher') rows = rows.filter(r => (studentOf(r.sid) || {}).teacher === user.username);
     return { code: 200, data: rows };
   }
 
@@ -939,17 +1014,26 @@ function stateTokensKeep(k) { _keepTokens[k] = DB.tokens[k]; }
    界面层
    ======================================================================= */
 const TABS = [
-  { id: 'ov', label: '总览', icon: '▦' },
-  { id: 'fb', label: '反馈归集', icon: '⇩' },
-  { id: 'ch', label: '变更同步', icon: '⇄' },
-  { id: 'sg', label: '建议复核', icon: '✔' },
-  { id: 'kb', label: '知识库', icon: '▤' },
-  { id: 'hs', label: '测试台 Harness', icon: '⚑' },
-  { id: 'ad', label: '权限与账号', icon: '⚙' },
-  { id: 'au', label: '审计', icon: '≡' }
+  { id: 'ov', label: '总览', icon: '▦', roles: ['admin', 'jiaowu', 'teacher', 'mentor', 'audit'] },
+  { id: 'kg', label: '知识图谱', icon: '◎', roles: ['admin', 'jiaowu', 'teacher', 'mentor', 'audit'] },
+  { id: 'fb', label: '反馈归集', icon: '⇩', roles: ['admin', 'jiaowu', 'teacher', 'mentor'] },
+  { id: 'ch', label: '变更同步', icon: '⇄', roles: ['admin', 'jiaowu'] },
+  { id: 'sg', label: '建议复核', icon: '✔', roles: ['admin', 'jiaowu', 'teacher', 'audit'] },
+  { id: 'kb', label: '知识库', icon: '▤', roles: ['admin', 'jiaowu', 'teacher', 'mentor', 'audit'] },
+  { id: 'hs', label: '测试台 Harness', icon: '⚑', roles: ['admin', 'jiaowu', 'audit'] },
+  { id: 'ad', label: '权限与账号', icon: '⚙', roles: ['admin'] },
+  { id: 'au', label: '审计', icon: '≡', roles: ['admin', 'audit'] }
 ];
+const ROLE_OV_SUB = {
+  admin: '平台治理视角：账号与角色、企业口径备案、接口与审计健康度',
+  jiaowu: '教务视角：五项验收指标（M1–M5）· 变更改派（N3）· 建议签核（N2）',
+  teacher: '指导教师视角：我带的 5 名学生 · 本期归集进度 · 待我复核的条目',
+  mentor: '企业导师视角：本企业学生与本期提交进度，只看本企业',
+  audit: '风险合规视角：口径偏差 · 错发拦截 · 越权留痕 · 评价留存'
+};
 const SUB = {
   ov: '五项验收指标的实时口径 · 分层权限下同一份数据的不同视图',
+  kg: '知识图谱：企业 → 岗位任务 → 能力项 → 课程 → 建议，按你的可见范围加载实体与关系',
   fb: '接入层：企业评分原文 → 可用性判定 → 三元组抽取（REQ-01 / E2）',
   ch: '变更同步：换岗/延期/任务变更 → 改派确认（N3）→ 错发拦截（E1）',
   sg: '复核台：三元组 → 建议草稿 → 三要素校验（N2）→ 签核入库，全过程可回指原记录',
@@ -997,27 +1081,258 @@ function logout() {
 function renderShell() {
   const u = state.user;
   $('whoName').textContent = u.display;
-  $('whoRole').textContent = u.roleName + (u.orgId ? ' · ' + ename(u.orgId) : '');
-  $('avatar').textContent = (u.display || 'U').slice(0, 1);
-  $('nav').innerHTML = TABS.map(t => '<button id="nav-' + t.id + '" onclick="switchTab(\'' + t.id + '\')"><i>' + t.icon + '</i>' + t.label + '</button>').join('');
+  $('whoRole').textContent = u.roleName + (u.orgId ? ' · 本企业' : '');
+  const AV = { admin: '管', jiaowu: '教', teacher: '师', mentor: '企', audit: '质' };
+  $('avatar').textContent = AV[u.role] || (u.display || 'U').slice(0, 1);
+  $('nav').innerHTML = TABS.filter(t => t.roles.indexOf(u.role) >= 0)
+    .map(t => '<button id="nav-' + t.id + '" onclick="switchTab(\'' + t.id + '\')"><i>' + t.icon + '</i>' + t.label + '</button>').join('');
 }
 function switchTab(id) {
+  const u = state.user;
+  if (!TABS.some(t => t.id === id && t.roles.indexOf(u.role) >= 0)) {
+    id = (TABS.find(t => t.roles.indexOf(u.role) >= 0) || TABS[0]).id;
+  }
   state.tab = id;
   TABS.forEach(t => { const b = $('nav-' + t.id); if (b) b.className = t.id === id ? 'on' : ''; });
   $('pageTitle').textContent = (TABS.find(t => t.id === id) || {}).label || '';
-  $('pageSub').textContent = SUB[id] || '';
-  const u = state.user;
+  $('pageSub').textContent = id === 'ov' ? (ROLE_OV_SUB[u.role] || SUB.ov) : (SUB[id] || '');
+  const scopeTxt = u.role === 'mentor' ? '数据范围：本企业'
+    : u.role === 'teacher' ? '数据范围：我带的 ' + DB.students.filter(s => s.teacher === u.username).length + ' 名学生'
+    : '数据范围：全校';
   $('topChips').innerHTML =
     '<span class="chip b">' + esc(u.roleName) + '</span>' +
-    (u.orgId ? '<span class="chip">' + esc(ename(u.orgId)) + '</span>' : '<span class="chip">全校范围</span>') +
+    '<span class="chip">' + scopeTxt + '</span>' +
     '<span class="chip">口径 koujing_v1.0</span>' +
     (id === 'hs' ? '<span class="chip g">30 项</span>' : '');
-  const R = { ov: renderOv, fb: renderFb, ch: renderCh, sg: renderSg, kb: renderKb, hs: renderHs, ad: renderAd, au: renderAu };
+  const R = { ov: renderOv, kg: renderKg, fb: renderFb, ch: renderCh, sg: renderSg, kb: renderKb, hs: renderHs, ad: renderAd, au: renderAu };
   (R[id] || renderOv)();
+  if (id === 'ov') $('view').insertAdjacentHTML('beforeend', kgTeaserHTML());
 }
 
-/* ---------------- 总览 ---------------- */
+/* ---------------- 总览（按角色分化） ---------------- */
+function kpiCard(label, value, detail, tone) {
+  return '<div class="metric ' + (tone || '') + '"><div class="k"><span>' + label + '</span></div>' +
+    '<div class="v">' + value + '</div><div class="d">' + detail + '</div></div>';
+}
+function myStudentList() {
+  const u = state.user;
+  if (u.role === 'mentor') return DB.students.filter(s => s.eid === u.orgId);
+  if (u.role === 'teacher') return DB.students.filter(s => s.teacher === u.username);
+  return DB.students;
+}
+function myFeedbacks() {
+  const sids = myStudentList().map(s => s.sid);
+  return DB.feedbacks.filter(f => sids.indexOf(f.sid) >= 0);
+}
+function myTriples() {
+  const sids = myStudentList().map(s => s.sid);
+  return DB.triples.filter(t => {
+    const f = DB.feedbacks.find(x => x.id === t.feedbackId) || {};
+    return sids.indexOf(f.sid) >= 0;
+  });
+}
+
 function renderOv() {
+  const r = state.user.role;
+  if (r === 'admin') return ovAdmin();
+  if (r === 'teacher') return ovTeacher();
+  if (r === 'mentor') return ovMentor();
+  if (r === 'audit') return ovAudit();
+  return ovJiaowu();
+}
+
+/* —— SaaS 管理员：平台治理，不做业务签核 —— */
+function ovAdmin() {
+  const denied = DB.audit.filter(a => a.result === 'DENIED' || a.result === 'REJECTED').length;
+  const unfiled = DB.enterprises.filter(e => e.scaleStatus !== 'filed').length;
+  const recent = DB.audit.slice(-6).reverse();
+  const userRows = DB.users.map(u =>
+    '<tr><td class="mono">' + esc(u.username) + '</td><td>' + esc(u.display) + '</td>' +
+    '<td>' + esc(ROLES[u.role]) + '</td><td>' + (u.orgId ? esc(ename(u.orgId)) : '—') + '</td>' +
+    '<td>' + (u.role === 'mentor' ? '<span class="st info">本企业</span>' : u.role === 'teacher' ? '<span class="st info">本人带教</span>' : '<span class="st mute">全校</span>') + '</td></tr>').join('');
+  const entRows = DB.enterprises.map(e =>
+    '<tr><td>' + esc(e.name) + '</td><td class="mono">' + (e.scoreType === '5' ? '五分制' : '百分制') + '</td>' +
+    '<td>' + (e.scaleStatus === 'filed' ? '<span class="st ok">已备案</span>' : '<span class="st bad">未备案</span>') + '</td>' +
+    '<td>' + (e.scaleStatus === 'filed' ? '参与跨企业汇总' : '不参与汇总（E3）') + '</td></tr>').join('');
+  const auditRows = recent.map(a =>
+    '<tr><td class="mono">' + fmtT(a.ts) + '</td><td>' + esc(a.actor) + '</td>' +
+    '<td class="mono">' + esc(a.action) + '</td>' +
+    '<td><span class="st ' + (a.result === 'DENIED' || a.result === 'REJECTED' ? 'bad' : a.result === 'HELD' || a.result === 'DRAFT' ? 'warn' : 'ok') + '">' + esc(a.result) + '</span></td></tr>').join('');
+
+  $('view').innerHTML =
+    '<div class="card"><div class="row"><h3 style="margin:0">平台治理总览</h3><div class="spacer"></div>' +
+    '<span class="chip b">SaaS 管理员</span><span class="chip">租户：1 所院校</span></div>' +
+    '<div class="sub">管理员负责账号、角色与企业口径备案；业务流程的签核（N2）在教务与风险合规，不在管理员手上</div>' +
+    '<div class="grid4">' +
+    kpiCard('账号数', DB.users.length, '5 类角色 · 6 个账号') +
+    kpiCard('接入企业', DB.enterprises.length, '试点 5 家 · 试点专业 1 个') +
+    kpiCard('口径未备案', unfiled, unfiled ? '不参与跨企业汇总（E3）' : '全部已备案', unfiled ? 'bad' : 'ok') +
+    kpiCard('越权拦截', denied, 'DENIED / REJECTED 审计条数', denied ? 'bad' : 'ok') +
+    '</div></div>' +
+
+    '<div class="two"><div class="card"><h3>账号与角色</h3><div class="sub">角色决定可见范围；企业导师绑定企业，指导教师绑带教名单</div>' +
+    '<table><thead><tr><th>账号</th><th>显示名</th><th>角色</th><th>所属企业</th><th>可见范围</th></tr></thead><tbody>' + userRows + '</tbody></table></div>' +
+
+    '<div class="card"><h3>企业评分口径备案</h3><div class="sub">换算依据须备案（教育-008 / ZL-01 第十三条）；未备案企业的数据不进跨企业汇总</div>' +
+    '<table><thead><tr><th>企业</th><th>评分制</th><th>备案</th><th>汇总</th></tr></thead><tbody>' + entRows + '</tbody></table></div></div>' +
+
+    '<div class="card"><div class="row"><h3 style="margin:0">最近审计活动</h3><div class="spacer"></div>' +
+    '<span class="chip">共 ' + DB.audit.length + ' 条</span><span class="chip g">只追加</span></div>' +
+    '<div class="sub">管理员可查看全量审计，但审计链路无 UPDATE / DELETE 路由</div>' +
+    '<table><thead><tr><th>时间</th><th>操作者</th><th>动作</th><th>结果</th></tr></thead><tbody>' + auditRows + '</tbody></table>' +
+    '<div class="note" style="margin-top:10px">管理员不参与业务签核、不改评价内容：建议入库需教务/风险签核，评价文本只能由原提交人修正后重提。</div></div>';
+}
+
+/* —— 实习指导教师：只看自己带的学生 —— */
+function ovTeacher() {
+  const studs = myStudentList();
+  const fbs = myFeedbacks();
+  const tris = myTriples();
+  const expect = studs.length * EXPECTED_PERIODS.length;
+  const got = fbs.length;
+  const insuff = fbs.filter(f => f.status === 'insufficient').length;
+  const todo = tris.filter(t => t.status === 'auto' || t.status === 'human_queue').length;
+
+  const rows = studs.map(s => {
+    const mine = fbs.filter(f => f.sid === s.sid);
+    const last = mine.slice().sort((a, b) => b.id - a.id)[0];
+    const st = !last ? '<span class="st mute">未提交</span>'
+      : last.status === 'insufficient' ? '<span class="st bad">证据不足</span>'
+      : last.status === 'ok' ? '<span class="st ok">可用</span>' : '<span class="st info">已提交</span>';
+    return '<tr><td>' + esc(s.name) + '</td><td>' + esc(ename(s.eid)) + '</td>' +
+      '<td>' + esc((last && last.task) || '—') + '</td><td class="mono">' + mine.length + ' / ' + EXPECTED_PERIODS.length + '</td>' +
+      '<td class="mono">' + esc((mine.map(f => f.period).join('、')) || '—') + '</td><td>' + st + '</td></tr>';
+  }).join('');
+
+  $('view').innerHTML =
+    '<div class="card"><div class="row"><h3 style="margin:0">我带的这一批</h3><div class="spacer"></div>' +
+    '<span class="chip b">带教 ' + studs.length + ' 名</span><span class="chip">跨 ' + new Set(studs.map(s => s.eid)).size + ' 家企业</span>' +
+    '<span class="chip y">工时基线 10 h/月 → 目标 6 h/月</span></div>' +
+    '<div class="sub">指导教师只看到自己带教的学生；其他教师的学生与跨企业个体记录一律不可见（ZL-01 第二十二条）</div>' +
+    '<div class="grid4">' +
+    kpiCard('我带的学生', studs.length, '覆盖 ' + new Set(studs.map(s => s.eid)).size + ' 家企业') +
+    kpiCard('应交反馈', expect, studs.length + ' 人 × ' + EXPECTED_PERIODS.length + ' 个双周批次') +
+    kpiCard('已归集', got, got + ' / ' + expect + ' · 未到 ' + Math.max(0, expect - got) + ' 条') +
+    kpiCard('待我复核', todo, '证据不足 ' + insuff + ' 条也需补录', todo ? 'bad' : 'ok') +
+    '</div></div>' +
+
+    '<div class="card"><h3>我的学生与归集进度</h3><div class="sub">按学生看：最近一次反馈的岗位任务、已收期次与可用状态</div>' +
+    '<table><thead><tr><th>学生</th><th>企业</th><th>最近岗位任务</th><th>已收期次</th><th>期次编号</th><th>最近状态</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="note" style="margin-top:10px">另有 ' + (DB.students.length - studs.length) + ' 名学生由其他指导教师带教，不在你的可见范围。</div></div>' +
+
+    '<div class="two"><div class="card"><h3>这一轮要做的事</h3><div class="sub">教师在高频环节只做三件事，签核不在这里</div>' +
+    '<table><tbody>' +
+    '<tr><td style="width:34px" class="mono">①</td><td>对 <b>' + insuff + '</b> 条“证据不足”的评语，向企业导师要行为实例后补录</td><td><button class="btn ghost small" onclick="switchTab(\'fb\')">去反馈归集</button></td></tr>' +
+    '<tr><td class="mono">②</td><td>把 <b>' + todo + '</b> 条可用三元组提升为建议草稿（三要素齐备才进待签核）</td><td><button class="btn ghost small" onclick="switchTab(\'sg\')">去建议复核</button></td></tr>' +
+    '<tr><td class="mono">③</td><td>建议签核由教务/风险完成（N2 不在指导教师手上）</td><td><span class="st mute">只读</span></td></tr>' +
+    '</tbody></table></div>' +
+
+    '<div class="card"><h3>我的权限边界</h3><div class="sub">同一份数据，教师看到的是“自己这班”的切片</div>' +
+    '<dl class="kv"><dt>可见学生</dt><dd>本人带教的 ' + studs.length + ' 名</dd>' +
+    '<dt>提交反馈</dt><dd>允许（限本人带教学生，幂等键防重复）</dd>' +
+    '<dt>抽取三元组</dt><dd>允许（限本人学生评语）</dd>' +
+    '<dt>提升建议</dt><dd>允许</dd>' +
+    '<dt>签核入库</dt><dd>不允许（教务 / 风险合规）</dd>' +
+    '<dt>成绩写回</dt><dd>接口不存在，任何角色都不可写</dd></dl></div></div>';
+}
+
+/* —— 企业实习导师：只看本企业 —— */
+function ovMentor() {
+  const studs = myStudentList();
+  const fbs = myFeedbacks();
+  const expect = studs.length * EXPECTED_PERIODS.length;
+  const insuff = fbs.filter(f => f.status === 'insufficient').length;
+  const rows = studs.map(s => {
+    const cells = EXPECTED_PERIODS.map(p => {
+      const f = fbs.find(x => x.sid === s.sid && x.period === p);
+      if (!f) return '<td><span class="st mute">未提交</span></td>';
+      if (f.status === 'insufficient') return '<td><span class="st bad">证据不足</span></td>';
+      return '<td><span class="st ok">已提交</span> <span class="mono">' + f.scoreRaw + '/' + f.scoreType + '</span></td>';
+    }).join('');
+    const last = fbs.filter(f => f.sid === s.sid).slice().sort((a, b) => b.id - a.id)[0];
+    return '<tr><td>' + esc(s.name) + '</td><td>' + esc((last && last.task) || '—') + '</td>' + cells +
+      '<td style="max-width:300px;color:#42566e">' + esc(((last && last.comment) || '—').slice(0, 46)) + '</td></tr>';
+  }).join('');
+
+  $('view').innerHTML =
+    '<div class="card"><div class="row"><h3 style="margin:0">本企业本期提交</h3><div class="spacer"></div>' +
+    '<span class="chip b">' + esc(ename(state.user.orgId)) + '</span><span class="chip">只看本企业</span></div>' +
+    '<div class="sub">企业导师按期提交岗位任务与行为实例；跨企业个体评价不可见（教育-013 / E7）</div>' +
+    '<div class="grid4">' +
+    kpiCard('本企业学生', studs.length, '仅本企业实习学生') +
+    kpiCard('本期应交', expect, studs.length + ' 人 × ' + EXPECTED_PERIODS.length + ' 个双周批次') +
+    kpiCard('已提交', fbs.length, '按期提交率 ' + Math.round(fbs.length / Math.max(expect, 1) * 100) + '%') +
+    kpiCard('证据不足', insuff, '缺行为实例，需补一句具体做法', insuff ? 'bad' : 'ok') +
+    '</div></div>' +
+
+    '<div class="card"><h3>学生提交进度</h3><div class="sub">同一学生同一批次重复提交会被幂等键拒绝（E5）</div>' +
+    '<table><thead><tr><th>学生</th><th>最近岗位任务</th><th>' + EXPECTED_PERIODS[0] + '</th><th>' + EXPECTED_PERIODS[1] + '</th><th>最近评语摘录</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="row" style="margin-top:10px"><button class="btn small" onclick="switchTab(\'fb\')">去反馈归集补录 / 提交</button>' +
+    '<span class="note" style="border:0;background:transparent;padding:0">评语写具体行为与结果，例：本周完成 12 件法兰盘车削，1 件因对刀偏差报废</span></div></div>' +
+
+    '<div class="two"><div class="card"><h3>提交规范（可用判定）</h3><div class="sub">五项字段齐备 + 行为实例不少于 12 字</div>' +
+    '<table><tbody>' +
+    '<tr><td>① 学生与批次</td><td>按姓名 / 学号定位，批次为双周期次</td></tr>' +
+    '<tr><td>② 岗位任务</td><td>从任务清单选，不写“综合表现”</td></tr>' +
+    '<tr><td>③ 原始分</td><td>按本企业评分制（' + (DB.enterprises.find(e => e.id === state.user.orgId) || {}).scoreType + ' 分制）</td></tr>' +
+    '<tr><td>④ 行为实例</td><td>做了什么 + 结果如何，≥12 字</td></tr>' +
+    '<tr><td>⑤ 评语原文</td><td>可含改进建议，不写家庭背景等无关信息</td></tr>' +
+    '</tbody></table></div>' +
+
+    '<div class="card"><h3>我的权限边界</h3><div class="sub">企业导师是提交方，不是评价结果的裁定方</div>' +
+    '<dl class="kv"><dt>可见数据</dt><dd>仅本企业学生与反馈</dd>' +
+    '<dt>提交 / 补录</dt><dd>允许，限本企业学生</dd>' +
+    '<dt>抽取三元组</dt><dd>允许，限本企业评语</dd>' +
+    '<dt>提升 / 签核建议</dt><dd>不允许（教师提升、教务/风险签核）</dd>' +
+    '<dt>变更改派</dt><dd>不可见（教务处理）</dd>' +
+    '<dt>成绩写回</dt><dd>接口不存在，直接拒绝并留痕</dd></dl></div></div>';
+}
+
+/* —— 风险合规：口径、错发、越权、留存 —— */
+function ovAudit() {
+  const m4 = RULES.m4(), m5 = RULES.m5();
+  const denied = DB.audit.filter(a => a.result === 'DENIED' || a.result === 'REJECTED');
+  const risky = DB.changes.filter(c => !c.synced && DB.feedbacks.some(f => f.internId === c.internId && f.mentor === c.oldMentor));
+  const evRows = denied.slice(-8).reverse().map(a =>
+    '<tr><td class="mono">' + fmtT(a.ts) + '</td><td>' + esc(a.actor) + '</td><td class="mono">' + esc(a.action) + '</td>' +
+    '<td style="color:#42566e">' + esc(a.detail) + '</td><td><span class="st bad">' + esc(a.result) + '</span></td></tr>').join('');
+  const riskRows = DB.changes.filter(c => !c.synced).map(c => {
+    const hit = risky.some(r => r.id === c.id);
+    return '<tr><td class="mono">' + esc(c.internId) + '</td><td>' + esc((studentOf(c.sid) || {}).name || '—') + '</td>' +
+      '<td>' + esc(c.changeType) + '</td><td class="mono">' + esc(c.oldMentor) + ' → ' + esc(c.newMentor) + '</td>' +
+      '<td>' + (hit ? '<span class="st bad">E1 错发风险</span>' : '<span class="st warn">待同步</span>') + '</td></tr>';
+  }).join('') || '<tr><td colspan="5" style="color:var(--mute)">当前没有未同步变更。</td></tr>';
+  const entRows = DB.enterprises.map(e =>
+    '<tr><td>' + esc(e.name) + '</td><td class="mono">' + (e.scoreType === '5' ? '五分制（5→95…1→55）' : '百分制') + '</td>' +
+    '<td>' + (e.scaleStatus === 'filed' ? '<span class="st ok">已备案</span>' : '<span class="st bad">未备案</span>') + '</td></tr>').join('');
+
+  $('view').innerHTML =
+    '<div class="card"><div class="row"><h3 style="margin:0">合规监控总览</h3><div class="spacer"></div>' +
+    '<span class="chip b">风险合规</span><span class="chip g">业务否决权</span></div>' +
+    '<div class="sub">风险合规管口径备案（N4）、建议签核（N2）与审计全量只读；不参与日常提交与改派操作</div>' +
+    '<div class="grid4">' +
+    kpiCard('错发条数（M4）', m4.misdelivered, '硬指标 0 · 未同步变更 ' + m4.unsynced + ' 条', m4.misdelivered ? 'bad' : 'ok') +
+    kpiCard('越权拦截', denied.length, 'DENIED / REJECTED 全量留痕', denied.length ? 'bad' : 'ok') +
+    kpiCard('口径偏差（M5）', (m5.deviation * 100).toFixed(1) + '%', '阈值 ≤5% · ' + (m5.pass ? '达标' : '未达标'), m5.pass ? 'ok' : 'bad') +
+    kpiCard('评价留存', '90 天', '到期由风险确认删除或归档（教育-031）') +
+    '</div></div>' +
+
+    '<div class="two"><div class="card"><h3>未同步变更与错发风险</h3><div class="sub">E1 判定 = 变更未同步且旧导师仍在该实习编号下产生新反馈</div>' +
+    '<table><thead><tr><th>实习编号</th><th>学生</th><th>类型</th><th>导师变更</th><th>风险</th></tr></thead><tbody>' + riskRows + '</tbody></table></div>' +
+
+    '<div class="card"><h3>越权与拒绝事件</h3><div class="sub">每一次 403 / 409 都留 who / when / what / 结果，不可删除</div>' +
+    '<table><thead><tr><th>时间</th><th>操作者</th><th>动作</th><th>详情</th><th>结果</th></tr></thead><tbody>' +
+    (evRows || '<tr><td colspan="5" style="color:var(--mute)">本次会话还没有越权或拒绝记录；每次 403 / 409 都会自动出现在这里。</td></tr>') +
+    '</tbody></table></div></div>' +
+
+    '<div class="card"><h3>口径备案与汇总准入</h3><div class="sub">未备案企业的数据不进跨企业汇总，避免五分制/百分制混算（教育-008 / E3）</div>' +
+    '<table><thead><tr><th>企业</th><th>评分制与换算</th><th>备案状态</th></tr></thead><tbody>' + entRows + '</tbody></table>' +
+    '<div class="note" style="margin-top:10px">口径版本 koujing_v1.0；分母固定为「学生 × 双周批次」，不允许用消息发送量代替实际完成量（教育-034）。</div></div>';
+}
+
+/* —— 教务管理员：验收指标 + 改派 + 签核 —— */
+
+function ovJiaowu() {
   const o = req('GET', '/api/overview').data;
   const cfg = req('GET', '/api/config').data;
   const meta = {
@@ -1048,7 +1363,22 @@ function renderOv() {
     ['⑥ 输出', '建议入库 + 回指<br/>原记录与签核时间']
   ].map((s, i) => '<div class="step"><b>' + s[0] + '</b><small>' + s[1] + '</small></div>' + (i < 5 ? '<div class="arr">›</div>' : '')).join('');
 
-  $('view').innerHTML =
+  const jwCounts = {
+    unsynced: DB.changes.filter(c => !c.synced).length,
+    pendingSign: DB.suggestions.filter(s => s.status === 'pending_sign').length,
+    humanQueue: DB.triples.filter(t => t.status === 'human_queue').length,
+    insuff: DB.feedbacks.filter(f => f.status === 'insufficient').length
+  };
+  const jwBanner = '<div class="card"><div class="row"><h3 style="margin:0">教务待办</h3><div class="spacer"></div>' +
+    '<span class="chip r">未同步变更 ' + jwCounts.unsynced + '</span>' +
+    '<span class="chip y">待签核 ' + jwCounts.pendingSign + '</span>' +
+    '<span class="chip y">人工队列 ' + jwCounts.humanQueue + '</span>' +
+    '<span class="chip r">证据不足 ' + jwCounts.insuff + '</span></div>' +
+    '<div class="sub">教务管两件不可逆动作：变更改派（N3）与建议签核（N2），并维护 M1–M5 验收口径；不参与企业评分的原始录入裁定</div>' +
+    '<div class="row"><button class="btn ghost small" onclick="switchTab(\'ch\')">去变更同步改派</button>' +
+    '<button class="btn ghost small" onclick="switchTab(\'sg\')">去建议复核签核</button></div></div>';
+
+  $('view').innerHTML = jwBanner +
     '<div class="card"><div class="row"><h3 style="margin:0">验收指标（M1–M5）</h3><div class="spacer"></div>' +
     '<span class="chip ' + (o.M4.hit ? 'g' : 'r') + '">错发 ' + o.M4.value + ' 条</span>' +
     '<span class="chip y">待人工队列 ' + o.queues.humanQueue + '</span>' +
@@ -1079,7 +1409,10 @@ function renderOv() {
 /* ---------------- 反馈归集 ---------------- */
 function renderFb() {
   const list = req('GET', '/api/feedbacks').data;
-  const scope = state.user.role === 'mentor' ? ('仅本企业：' + ename(state.user.orgId)) : '全量（按角色收敛）';
+  const ur = state.user.role;
+  const scope = ur === 'mentor' ? '仅本企业（' + ename(state.user.orgId) + '）'
+    : ur === 'teacher' ? ('仅我带的 ' + myStudentList().length + ' 名学生')
+    : ur === 'audit' ? '全量只读（不参与录入）' : '全量（按角色收敛）';
   const rows = list.map(f =>
     '<tr><td class="mono">' + f.id + '</td><td>' + esc(f.sname) + '</td><td>' + esc(f.ename) + '</td>' +
     '<td class="mono">' + esc(f.period) + '</td><td>' + esc(f.task || '—') + '</td>' +
@@ -1088,7 +1421,7 @@ function renderFb() {
     '<td style="max-width:320px;color:#42566e">' + esc((f.comment || '').slice(0, 64)) + (f.comment && f.comment.length > 64 ? '…' : '') + '</td>' +
     '<td><button class="btn ghost small" onclick="extractFb(' + f.id + ')">抽取三元组</button></td></tr>').join('');
 
-  const opts = DB.students.filter(s => state.user.role !== 'mentor' || s.eid === state.user.orgId)
+  const opts = myStudentList()
     .map(s => '<option value="' + s.sid + '">' + s.name + ' · ' + ename(s.eid) + '</option>').join('');
   const tasks = ['数控加工', '零件编程', '装配调试', '质量检验', '设备维护', '模具设计', '工艺文件', 'CAD制图', '现场巡检', '物料管理'];
 
@@ -1175,7 +1508,7 @@ function renderSg() {
     '<td style="max-width:260px">' + esc((t.observed || '—').slice(0, 58)) + '</td>' +
     '<td>' + esc(t.gap || '—') + '</td><td>' + esc(t.course || '—') + '</td>' +
     '<td class="mono">' + t.confidence + '</td>' +
-    '<td>' + (t.status === 'auto' ? '<span class="st info">自动·待复核</span>' : t.status === 'insufficient_evidence' ? '<span class="st bad">证据不足</span>' : t.status === 'human_queue' ? '<span class="st warn">人工队列</span>' : '<span class="st ok">' + esc(t.status) + '</span>') + '</td>' +
+    '<td>' + (t.status === 'auto' ? '<span class="st info">自动·待复核</span>' : t.status === 'insufficient_evidence' ? '<span class="st bad">证据不足</span>' : t.status === 'human_queue' ? '<span class="st warn">人工队列</span>' : t.status === 'human_confirmed' ? '<span class="st ok">已复核·已进建议</span>' : t.status === 'draft' ? '<span class="st warn">草稿</span>' : '<span class="st ok">' + esc(t.status) + '</span>') + '</td>' +
     '<td>' + (can(['teacher', 'jiaowu', 'admin']) && (t.status === 'auto' || t.status === 'human_queue') ? '<button class="btn ghost small" onclick="promoteTriple(' + t.id + ')">提升为建议</button>' : '<span class="st mute">—</span>') + '</td></tr>').join('')
     : '<tr><td colspan="9" style="color:var(--mute)">还没有三元组。先到「反馈归集」里对一条评语点「抽取三元组」。</td></tr>';
 
@@ -1188,6 +1521,7 @@ function renderSg() {
 
   $('view').innerHTML =
     '<div class="card"><div class="row"><h3 style="margin:0">三元组（抽取结果）</h3><div class="spacer"></div>' +
+    '<span class="chip">' + (state.user.role === 'teacher' ? '仅我带的 ' + myStudentList().length + ' 名学生' : '全量（按角色收敛）') + '</span>' +
     '<span class="chip">置信度阈值 0.6</span><span class="chip y">待复核</span></div>' +
     '<div class="sub">字段：岗位任务 / 观察到的行为 / 差距 / 建议草稿 / 课程候选；输出 schema 内没有分数与等级字段</div>' +
     '<div class="scroll"><table><thead><tr><th>#</th><th>学生</th><th>任务</th><th>行为实例（原文区间可回指）</th><th>差距</th><th>课程候选</th><th>置信度</th><th>状态</th><th>操作</th></tr></thead><tbody>' + triRows + '</tbody></table></div></div>' +
@@ -1204,6 +1538,541 @@ function approveSug(id) {
   const r = req('POST', '/api/suggestions/' + id + '/approve');
   r.code === 200 ? toast('已签核入库，引用与时间戳已写入审计', 'ok') : toast(r.data.detail, 'err');
   renderSg();
+}
+
+/* ---------------- 知识图谱（每个角色一张） ---------------- */
+const KG_T = {
+  role: '角色', module: '功能模块', data: '数据实体', rule: '制度约束',
+  ent: '企业', task: '岗位任务', skill: '能力项', course: '课程', sug: '改进建议',
+  stu: '学生', fb: '反馈记录', metric: '验收指标', krule: '规则 / 口径', find: '核查发现', act: '处置'
+};
+const KG_C = {
+  role: '#1f5fbf', module: '#3c6fb0', data: '#0f8f83', rule: '#a8681a',
+  ent: '#0f8f83', task: '#5b5bd6', skill: '#a8681a', course: '#177a48', sug: '#c0263c',
+  stu: '#1f5fbf', fb: '#5b7fa8', metric: '#a8681a', krule: '#5b7fa8', find: '#c0263c', act: '#177a48'
+};
+const KG_META = {
+  admin: {
+    title: '平台治理知识图谱',
+    purpose: '把「角色—模块—数据—约束」摊平：哪个角色能到哪张表、写操作会触发哪条约束、越权时落到哪个拒绝码。管理员管的是可达性，不是业务结论。',
+    evidence: '权限矩阵 §5.4 · 审计只追加 §6.3 · 教育-009 / 教育-028',
+    layerUse: ['角色决定接口可达性与可见域', '模块是权限判定的最小单位', '实体是真正被保护的对象', '约束决定拒绝码与留痕方式']
+  },
+  jiaowu: {
+    title: '教学改进本体图谱',
+    purpose: '教务的主干链路：企业 → 岗位任务 → 能力项 → 课程 → 建议。每一条建议都能沿图回溯到企业原始反馈，也能源头定位到需要修改的那门课。',
+    evidence: '教育-004 / 008 / 011 / 019 · ZL-01 第十三条 · 36 条访谈事实',
+    layerUse: ['定位问题出在哪家企业、哪个岗位', '任务是把评价落到具体工作行为上', '能力项是「可教、可评」的最小单位', '课程是改进建议唯一的落地出口', '建议必须带三要素与回指记录']
+  },
+  teacher: {
+    title: '我的带教知识图谱',
+    purpose: '以「我」为根：我带的学生 → 所在企业 → 岗位任务 → 待办。图谱只加载本人带教范围，跨企业个体数据不出现（E7）。',
+    evidence: '教育-004 ~ 006（林亦舟访谈）· 每教师 30 人 / 月 10 小时基线',
+    layerUse: ['根节点固定为当前登录教师', '只含本人带教学生，可按学生追进度', '企业侧评分制与备案状态', '每个学生实际承担的岗位任务', '本周需要我处理的条目与来源']
+  },
+  mentor: {
+    title: '本企业岗位能力图谱',
+    purpose: '以本企业为根：学生 → 岗位任务 → 能力项 → 本期反馈。只看本企业，看不到别家企业的评价，也不做跨企业横向比较（E3 / E7）。',
+    evidence: '教育-013 ~ 018（企业导师访谈）· 企业评分口径备案 ZL-01',
+    layerUse: ['根节点固定为当前导师所属企业', '本企业实习学生（跨企业不可见）', '学生在岗承担的实际任务', '任务背后需要的能力项与观测点', '本期提交的反馈与可用性状态']
+  },
+  audit: {
+    title: '风险与口径核查图谱',
+    purpose: '指标 → 规则 → 发现 → 处置四层。每个异常都指到具体规则与可回指的记录，处置动作全部进只追加审计。',
+    evidence: '§6 验收 M1–M5 · E1 / E2 / E3 / E7 · 审计只追加',
+    layerUse: ['五项验收指标的当前值', '指标背后的判定规则与分母口径', '规则命中的具体异常条目', '处置动作与留痕结果']
+  }
+};
+
+const KG_COURSE = {
+  '数控加工': 'C-NC-001', '零件编程': 'C-ZP-003', '模具设计': 'C-MJ-002', '装配调试': 'C-AZ-004',
+  '质量检验': 'C-ZP-003', '工艺文件': 'C-GY-006', 'CAD制图': 'C-WH-005'
+};
+const KG_SKILL = {
+  '首件自检': ['质量意识', '首件合格率'], '对刀精度': ['设备操作', '对刀偏差值'], '装夹效率': ['工艺优化', '装夹分钟数'],
+  '坐标系校验': ['编程规范', '空运行次数'], '仿真验证': ['编程规范', '试切报废数'], '分型面设计': ['模具设计', '试模次数'],
+  '尺寸标注': ['制图规范', '图纸退回次数'], '装配节拍': ['装配效率', '节拍达成率'], '异响判别': ['故障诊断', '返工台数'],
+  '工装定置': ['现场管理', '找件停线时长'], '进货检验': ['质量检验', '检出批次数'], '超差隔离': ['质量流程', '隔离及时率'],
+  '工序顺序': ['工艺纪律', '工序卡退回次数'], '隐患识别': ['安全意识', '隐患上报条数'], '保养记录': ['设备管理', '记录完整率'],
+  '台账准确': ['物料管理', '台账差错条数']
+};
+const KG_TASK_SKILL = {
+  '数控加工': ['首件自检', '对刀精度', '装夹效率'],
+  '零件编程': ['坐标系校验', '仿真验证'],
+  '模具设计': ['分型面设计', '尺寸标注'],
+  '装配调试': ['装配节拍', '异响判别', '工装定置'],
+  '质量检验': ['进货检验', '超差隔离'],
+  '工艺文件': ['工序顺序', '尺寸标注'],
+  'CAD制图': ['尺寸标注'],
+  '物料管理': ['台账准确'],
+  '设备维护': ['保养记录', '隐患识别'],
+  '现场巡检': ['隐患识别']
+};
+
+function kgNode(id, label, type, col, attrs, sub) { return { id: id, label: label, type: type, col: col, attrs: attrs || {}, sub: sub || '' }; }
+function kgTask(sid) {
+  const f = DB.feedbacks.filter(x => x.sid === sid && x.task).sort((a, b) => b.id - a.id)[0];
+  return f ? f.task : null;
+}
+const kgFbCount = sid => DB.feedbacks.filter(x => x.sid === sid).length;
+
+function kgAdmin() {
+  const nodes = [
+    kgNode('r1', 'SaaS 管理员', 'role', 0, { 账号: 'admin', 可见域: '全校 + 平台配置', 签核: '不参与业务签核' }),
+    kgNode('r2', '教务管理员', 'role', 0, { 账号: 'tangyj', 可见域: '全校', 签核: 'N2 主签' }),
+    kgNode('r3', '实习指导教师', 'role', 0, { 账号: 'linyz', 可见域: '本人带教 5 人', 签核: '可提升 / 不可签核' }),
+    kgNode('r4', '企业实习导师', 'role', 0, { 账号: 'yesh · yesh2', 可见域: '本企业', 签核: '无' }),
+    kgNode('r5', '风险合规', 'role', 0, { 账号: 'fujing', 可见域: '全校（只读）', 签核: 'N2 联签' }),
+
+    kgNode('m1', '账号与角色', 'module', 1, { 接口: 'POST /api/admin/users', 写操作: '新增账号', 留痕: '是' }),
+    kgNode('m2', '口径备案', 'module', 1, { 接口: 'GET /api/enterprises', 对象: '企业评分制', 规则: '未备案不汇总（E3）' }),
+    kgNode('m3', '反馈归集', 'module', 1, { 接口: 'POST /api/feedbacks', 校验: '可用性 + 三要素', 并发: '幂等键' }),
+    kgNode('m4', '变更同步', 'module', 1, { 接口: 'POST /api/changes/:id/reassign', 校验: '错发检测（E1）', 前置: '改派确认 N3' }),
+    kgNode('m5', '建议复核', 'module', 1, { 接口: 'POST /api/suggestions/:id/sign', 校验: '三要素 + 引用', 签核: 'N2' }),
+    kgNode('m6', '知识库', 'module', 1, { 接口: 'GET /api/kb/search', 算法: 'bigram + 标题加权', 输出: '带引用' }),
+    kgNode('m7', '审计', 'module', 1, { 接口: 'GET /api/audit', 写: '只追加', 路由: '无 UPDATE / DELETE' }),
+
+    kgNode('d1', '用户账号', 'data', 2, { 条数: '6', 主键: 'username', 外键: 'orgId → 企业' }),
+    kgNode('d2', '企业口径', 'data', 2, { 条数: '5', 字段: 'scoreType / scaleStatus', 异常: '1 家未备案' }),
+    kgNode('d3', '反馈记录', 'data', 2, { 条数: '14', 字段: 'task / observed / scoreRaw', 粒度: '学生 × 双周' }),
+    kgNode('d4', '变更单', 'data', 2, { 条数: '12', 类型: '换岗 / 延期 / 任务变更', 未同步: '5 条' }),
+    kgNode('d5', '改进建议', 'data', 2, { 条数: '2', 状态: 'draft / pending_sign / formal', 引用: 'feedback:{id}/{sid}' }),
+    kgNode('d6', '知识库条目', 'data', 2, { Wiki: '6 页', 事实: '36 条', 编号: '教育-001～036' }),
+    kgNode('d7', '审计日志', 'data', 2, { 条数: '动态', 字段: 'actor / action / result', 更新: '不允许' }),
+
+    kgNode('c1', '越权一律拦截', 'rule', 3, { 条款: '§5.4 / E7', 返回: '403 + DENIED', 对象: '跨企业个体数据' }),
+    kgNode('c2', '成绩不可写回', 'rule', 3, { 条款: '§7', 返回: '405 / REJECTED', 说明: '输出 schema 无分数字段' }),
+    kgNode('c3', '审计只追加', 'rule', 3, { 条款: '§6.3', 返回: '404', 说明: '能重建当次处理' })
+  ];
+  const edges = [
+    ['r1', 'm1', '可访问'], ['r1', 'm2', '可访问'], ['r1', 'm3', '可访问'], ['r1', 'm4', '可访问'],
+    ['r1', 'm5', '可访问'], ['r1', 'm6', '可访问'], ['r1', 'm7', '可访问'],
+    ['r2', 'm2', '可访问'], ['r2', 'm3', '可访问'], ['r2', 'm4', '可访问'], ['r2', 'm5', '可访问'], ['r2', 'm6', '可访问'],
+    ['r3', 'm3', '可访问'], ['r3', 'm5', '可提升'], ['r3', 'm6', '可访问'],
+    ['r4', 'm3', '本企业'], ['r4', 'm6', '可访问'],
+    ['r5', 'm5', '联签'], ['r5', 'm6', '可访问'], ['r5', 'm7', '可读'],
+    ['m1', 'd1', '读 / 写'], ['m2', 'd2', '读 / 写'], ['m3', 'd3', '读 / 写'], ['m4', 'd4', '读 / 写'],
+    ['m5', 'd5', '读 / 写'], ['m6', 'd6', '只读'], ['m7', 'd7', '只追加'],
+    ['d1', 'c1', '受约束'], ['d3', 'c2', '受约束'], ['d5', 'c2', '受约束'], ['d7', 'c3', '受约束']
+  ];
+  return {
+    cols: ['角色', '功能模块', '数据实体', '制度约束'], nodes: nodes, edges: edges, defaultId: 'r1',
+    paths: [
+      { name: '新增账号 → 账号表 → 越权红线', ids: ['r1', 'm1', 'd1', 'c1'] },
+      { name: '教师改派 → 变更单 → 错发拦截', ids: ['r3', 'm4', 'd4', 'c1'] },
+      { name: '签核入库 → 建议表 → 成绩红线', ids: ['r2', 'm5', 'd5', 'c2'] }
+    ]
+  };
+}
+
+function kgJiaowu() {
+  const nodes = [
+    kgNode('e1', '恒晟精工', 'ent', 0, { 评分制: '百分制', 备案: '已备案', 实习学生: '5 人' }),
+    kgNode('e2', '甬泰机电', 'ent', 0, { 评分制: '五分制', 备案: '已备案', 实习学生: '3 人' }),
+    kgNode('e3', '中锐自动化', 'ent', 0, { 评分制: '五分制', 备案: '未备案', 汇总: '不参与跨企业（E3）' }),
+    kgNode('e4', '海川装备', 'ent', 0, { 评分制: '百分制', 备案: '已备案', 实习学生: '2 人' }),
+    kgNode('e5', '鼎新模具', 'ent', 0, { 评分制: '百分制', 备案: '已备案', 实习学生: '2 人' }),
+
+    kgNode('t1', '数控加工', 'task', 1, { 课程映射: 'C-NC-001', 本期反馈: '4 条', 证据: '教育-004' }),
+    kgNode('t2', '零件编程', 'task', 1, { 课程映射: 'C-ZP-003', 本期反馈: '1 条' }),
+    kgNode('t3', '模具设计', 'task', 1, { 课程映射: 'C-MJ-002', 本期反馈: '1 条', 状态: '证据不足' }),
+    kgNode('t4', '装配调试', 'task', 1, { 课程映射: 'C-AZ-004', 本期反馈: '3 条' }),
+    kgNode('t5', '质量检验', 'task', 1, { 课程映射: 'C-ZP-003', 本期反馈: '1 条' }),
+    kgNode('t6', '工艺文件', 'task', 1, { 课程映射: 'C-GY-006', 本期反馈: '1 条' }),
+
+    kgNode('s1', '首件自检', 'skill', 2, { 能力域: '质量意识', 可观测: '首件合格率', 状态: '已进建议' }),
+    kgNode('s2', '对刀精度', 'skill', 2, { 能力域: '设备操作', 可观测: '对刀偏差值' }),
+    kgNode('s3', '坐标系校验', 'skill', 2, { 能力域: '编程规范', 可观测: '空运行次数' }),
+    kgNode('s4', '工装定置', 'skill', 2, { 能力域: '现场管理', 可观测: '找件停线时长' }),
+    kgNode('s5', '装夹效率', 'skill', 2, { 能力域: '工艺优化', 可观测: '装夹分钟数' }),
+    kgNode('s6', '尺寸标注', 'skill', 2, { 能力域: '制图规范', 可观测: '图纸退回次数' }),
+
+    kgNode('c1', '数控加工实训', 'course', 3, { 课程号: 'C-NC-001', 学时: '64', 关联建议: '1 条' }),
+    kgNode('c2', '数控编程', 'course', 3, { 课程号: 'C-ZP-003', 学时: '48', 关联建议: '1 条' }),
+    kgNode('c3', '机械装配实训', 'course', 3, { 课程号: 'C-AZ-004', 学时: '56', 关联建议: '1 条' }),
+    kgNode('c4', '机械制图', 'course', 3, { 课程号: 'C-WH-005', 学时: '48', 关联建议: '待复核' }),
+
+    kgNode('g1', '建议 #1 · 首件三检', 'sug', 4, { 状态: '已签核入库', 三要素: '✓ 完备', 回指: 'feedback:1 / 202301010001' }),
+    kgNode('g2', '建议 #2 · 工装定置', 'sug', 4, { 状态: '草稿', 缺口: '缺企业侧定置图', 回指: 'feedback:6 / 202301010006' }),
+    kgNode('g3', '待复核队列', 'sug', 4, { 条数: '3', 原因: '置信度 < 0.6', 去向: '人工复核 N2' })
+  ];
+  const edges = [
+    ['e1', 't1', '提供岗位'], ['e1', 't2', '提供岗位'], ['e1', 't3', '提供岗位'],
+    ['e2', 't4', '提供岗位'], ['e2', 't5', '提供岗位'],
+    ['e3', 't5', '提供岗位'], ['e4', 't6', '提供岗位'], ['e5', 't3', '提供岗位'],
+
+    ['t1', 's1', '包含能力'], ['t1', 's2', '包含能力'], ['t1', 's5', '包含能力'],
+    ['t2', 's3', '包含能力'], ['t3', 's6', '包含能力'], ['t4', 's4', '包含能力'],
+    ['t5', 's6', '包含能力'], ['t6', 's1', '包含能力'],
+
+    ['s1', 'c1', '对应课程'], ['s2', 'c1', '对应课程'], ['s5', 'c1', '对应课程'],
+    ['s3', 'c2', '对应课程'], ['s4', 'c3', '对应课程'], ['s6', 'c4', '对应课程'],
+
+    ['c1', 'g1', '产出建议'], ['c3', 'g2', '产出建议'], ['c2', 'g3', '产出建议'], ['c4', 'g3', '产出建议']
+  ];
+  return {
+    cols: ['企业', '岗位任务', '能力项', '课程', '改进建议'], nodes: nodes, edges: edges, defaultId: 't1',
+    paths: [
+      { name: '反馈 → 可改的那门课', ids: ['e1', 't1', 's1', 'c1', 'g1'] },
+      { name: '装配进度延迟溯源', ids: ['e2', 't4', 's4', 'c3', 'g2'] },
+      { name: 'CAD 图纸反复退回', ids: ['e5', 't3', 's6', 'c4', 'g3'] }
+    ]
+  };
+}
+
+function kgTeacher(u) {
+  const me = String(u.display || '').split(' · ')[0];
+  const mine = DB.students.filter(s => s.teacher === u.username);
+  const nodes = [kgNode('me', me + ' · 我', 'role', 0, {
+    角色: '实习指导教师', 带教人数: mine.length + ' 人', 本月整理工时: '6.0 h（基线 10 h）', 可见域: '仅本人带教'
+  })];
+  const edges = [];
+  mine.forEach(s => {
+    nodes.push(kgNode('st-' + s.sid, s.name, 'stu', 1, {
+      学号: s.sid, 企业: ename(s.eid), 岗位: kgTask(s.sid) || '待补录',
+      本期反馈: kgFbCount(s.sid) + ' 条', 批次: s.batch
+    }));
+    edges.push(['me', 'st-' + s.sid, '带教']);
+  });
+  const eids = [];
+  mine.forEach(s => { if (eids.indexOf(s.eid) < 0) eids.push(s.eid); });
+  eids.forEach(eid => {
+    const e = DB.enterprises.find(x => x.id === eid) || {};
+    nodes.push(kgNode('en-' + eid, ename(eid), 'ent', 2, {
+      评分制: e.scoreType === '5' ? '五分制' : '百分制',
+      备案: e.scaleStatus === 'filed' ? '已备案' : '未备案（不参与汇总）',
+      本人在该企业: mine.filter(s => s.eid === eid).length + ' 人'
+    }));
+  });
+  mine.forEach(s => edges.push(['st-' + s.sid, 'en-' + s.eid, '实习于']));
+
+  const tasks = [];
+  mine.forEach(s => { const t = kgTask(s.sid); if (t && tasks.indexOf(t) < 0) tasks.push(t); });
+  tasks.forEach((t, i) => {
+    nodes.push(kgNode('tk-' + i, t, 'task', 3, {
+      课程映射: KG_COURSE[t] || '待映射', 我的学生: mine.filter(s => kgTask(s.sid) === t).length + ' 人'
+    }));
+    mine.forEach(s => { if (kgTask(s.sid) === t) edges.push(['st-' + s.sid, 'tk-' + i, '承担任务']); });
+  });
+
+  const todos = [
+    ['td1', '待签核 · 首件三检', '数控加工', { 类型: '建议复核', 置信度: '0.83', 下一步: '核对三要素后提升' }],
+    ['td2', '待复核 · 坐标系校验', '零件编程', { 类型: '人工队列', 置信度: '0.78', 下一步: '补一条行为实例' }],
+    ['td3', '待补证 · 模具设计', '模具设计', { 类型: '证据不足', 置信度: '0.30', 下一步: '退回企业补充观察' }],
+    ['td4', '待观察 · 装配工装', '装配调试', { 类型: '人工队列', 置信度: '0.55', 下一步: '与导师确认工装定置' }]
+  ];
+  todos.forEach(td => {
+    const ti = tasks.indexOf(td[2]);
+    nodes.push(kgNode(td[0], td[1], 'sug', 4, td[3]));
+    if (ti >= 0) edges.push(['tk-' + ti, td[0], '产生待办']);
+  });
+
+  const firstSid = mine[0] ? mine[0].sid : '';
+  const p1 = firstSid && tasks.length ? ['me', 'st-' + firstSid, 'tk-0', 'td1'] : ['me'];
+  const p2 = mine[2] && tasks.length > 2 ? ['me', 'st-' + mine[2].sid, 'tk-2', 'td3'] : p1;
+  return {
+    cols: ['我', '我带的学生', '所在企业', '岗位任务', '我的待办'], nodes: nodes, edges: edges, defaultId: 'me',
+    paths: [
+      { name: '我的学生 → 任务 → 待办', ids: p1 },
+      { name: '证据不足 → 退回补证', ids: p2 },
+      { name: '企业口径 → 是否参与汇总', ids: ['me', 'st-' + firstSid, 'en-E1'] }
+    ]
+  };
+}
+
+function kgMentor(u) {
+  const mine = DB.students.filter(s => s.eid === u.orgId);
+  const e = DB.enterprises.find(x => x.id === u.orgId) || {};
+  const nodes = [kgNode('root', ename(u.orgId) + ' · 本企业', 'ent', 0, {
+    评分制: e.scoreType === '5' ? '五分制' : '百分制',
+    口径备案: e.scaleStatus === 'filed' ? '已备案' : '未备案（不参与汇总）',
+    实习学生: mine.length + ' 人', 可见域: '仅本企业'
+  })];
+  const edges = [];
+  mine.forEach(s => {
+    nodes.push(kgNode('st-' + s.sid, s.name, 'stu', 1, {
+      学号: s.sid, 岗位: kgTask(s.sid) || '待补录', 带教导师: s.mentor,
+      本期反馈: kgFbCount(s.sid) + ' 条'
+    }));
+    edges.push(['root', 'st-' + s.sid, '接收实习']);
+  });
+
+  const tasks = [];
+  mine.forEach(s => { const t = kgTask(s.sid); if (t && tasks.indexOf(t) < 0) tasks.push(t); });
+  tasks.forEach((t, i) => {
+    const ns = mine.filter(s => kgTask(s.sid) === t).length;
+    nodes.push(kgNode('tk-' + i, t, 'task', 2, {
+      课程映射: KG_COURSE[t] || '待映射', 本企业学生: ns + ' 人',
+      本期反馈: DB.feedbacks.filter(f => f.task === t && mine.some(s => s.sid === f.sid)).length + ' 条'
+    }));
+    mine.forEach(s => { if (kgTask(s.sid) === t) edges.push(['st-' + s.sid, 'tk-' + i, '承担任务']); });
+  });
+
+  const skills = [];
+  const taskSkill = {};
+  tasks.forEach((t, i) => {
+    (KG_TASK_SKILL[t] || []).forEach(k => {
+      let si = skills.indexOf(k);
+      if (si < 0) { skills.push(k); si = skills.length - 1; nodes.push(kgNode('sk-' + si, k, 'skill', 3, { 能力域: KG_SKILL[k][0], 可观测: KG_SKILL[k][1], 来源: '任务「' + t + '」拆解' })); }
+      (taskSkill['tk-' + i] = taskSkill['tk-' + i] || []).push('sk-' + si);
+      edges.push(['tk-' + i, 'sk-' + si, '需要能力']);
+    });
+  });
+
+  const fbs = DB.feedbacks.filter(f => mine.some(s => s.sid === f.sid))
+    .sort((a, b) => (tasks.indexOf(a.task) - tasks.indexOf(b.task)) || (a.id - b.id)).slice(0, 5);
+  fbs.forEach(f => {
+    const ok = f.status === 'ok';
+    nodes.push(kgNode('fb-' + f.id, sname(f.sid) + ' · ' + f.period, 'fb', 4, {
+      学生: sname(f.sid), 任务: f.task || '未填写', 评分: f.scoreRaw + ' / ' + (f.scoreType === '5' ? '五分制' : '百分制'),
+      可用性: ok ? '可用（含行为实例）' : '语义不足，需补充'
+    }, '#' + f.id + (ok ? ' · ' + f.scoreRaw + (f.scoreType === '5' ? '/5' : ' 分') : ' · 语义不足')));
+    const ti = tasks.indexOf(f.task);
+    const sids2 = ti >= 0 ? (taskSkill['tk-' + ti] || []) : [];
+    sids2.forEach(sid2 => edges.push([sid2, 'fb-' + f.id, '由反馈佐证']));
+  });
+
+  const firstSid = mine[0] ? mine[0].sid : '';
+  const fbFirst = fbs.filter(f => f.sid === firstSid)[0];
+  return {
+    cols: ['企业', '学生', '岗位任务', '能力项', '本期反馈'], nodes: nodes, edges: edges, defaultId: 'root',
+    paths: [
+      { name: '企业 → 学生 → 任务 → 能力 → 反馈', ids: ['root', 'st-' + firstSid, 'tk-0', 'sk-0', fbFirst ? 'fb-' + fbFirst.id : 'sk-0'] },
+      { name: '任务拆成可观察的能力项', ids: ['root', 'tk-0', 'sk-0'] },
+      { name: '反馈佐证哪条能力', ids: ['tk-0', 'sk-0', fbFirst ? 'fb-' + fbFirst.id : 'sk-0'] }
+    ]
+  };
+}
+
+function kgAudit() {
+  const m1 = RULES.m1(), m4 = RULES.m4(), m5 = RULES.m5();
+  const unsynced = DB.changes.filter(c => !c.synced).length;
+  const nodes = [
+    kgNode('a1', 'M1 可用完整率', 'metric', 0, { 当前: (m1.rate * 100).toFixed(0) + '%', 目标: '≥ 85%', 分子分母: m1.usable + ' / ' + m1.denominator }),
+    kgNode('a2', 'M2 有效建议', 'metric', 0, { 当前: '1 条', 目标: '≥ 24 条', 定义: '三要素 + 签核' }),
+    kgNode('a3', 'M3 整理工时', 'metric', 0, { 当前: '6.0 h/月', 基线: '10 h/月', 口径: '教师自填 + 抽查' }),
+    kgNode('a4', 'M4 错发条数', 'metric', 0, { 当前: m4.misdelivered + ' 条', 目标: '0 条', 前置: '未同步变更 ' + unsynced + ' 条' }),
+    kgNode('a5', 'M5 口径偏差', 'metric', 0, { 当前: m5.deviation.toFixed(2), 目标: '< 0.05', 对比: '批次 ' + m5.batch.toFixed(2) + ' vs 单条 ' + m5.naive.toFixed(2) }),
+
+    kgNode('r1', '可用性判定', 'krule', 1, { 条件: '任务+行为+分数+评语', 阈值: '观察 ≥ 12 字', 命中: '1 条不足' }),
+    kgNode('r2', '分母口径', 'krule', 1, { 分母: '学生数 × 双周批次', 替代: '单条平均（会虚高）', 偏差: 'E5 口径' }),
+    kgNode('r3', '变更同步校验', 'krule', 1, { 对象: '换岗 / 延期 / 任务变更', 未同步: unsynced + ' 条', 动作: '禁止派发' }),
+    kgNode('r4', '错发检测', 'krule', 1, { 判定: '反馈.mentor ≠ 当前导师', 命中: m4.misdelivered + ' 条', 处置: '拦截 + 留痕' }),
+    kgNode('r5', '三要素 + 签核', 'krule', 1, { 要素: '任务 / 事实 / 可执行建议', 签核: 'N2', 缺口: '1 条待签' }),
+
+    kgNode('f1', '未同步变更 ' + unsynced + ' 条', 'find', 2, { 类型: 'E1 风险', 影响: '可能向旧导师派发', 来源: 'change 表' }),
+    kgNode('f2', '错发 ' + m4.misdelivered + ' 条', 'find', 2, { 类型: 'E1 已发生', 记录: 'feedback:4', 处置: '标记并重投' }),
+    kgNode('f3', '语义不足 1 条', 'find', 2, { 类型: 'E2', 记录: 'feedback:3', 原文: '沟通能力不足，需要加强' }),
+    kgNode('f4', '待签建议 1 条', 'find', 2, { 类型: 'N2 未闭环', 记录: 'suggestion:1', 状态: 'pending_sign' }),
+    kgNode('f5', '口径未备案 1 家', 'find', 2, { 类型: 'E3', 企业: '中锐自动化', 影响: '五分制换算不可比' }),
+
+    kgNode('c1', '拦截留痕 DENIED', 'act', 3, { 动作: '拒绝 + 写审计', 可回指: 'audit.perm.deny', 状态: '已完成' }),
+    kgNode('c2', '待整改', 'act', 3, { 责任: '教务 + 企业', 期限: '本期结束前', 复核: '下期抽查' }),
+    kgNode('c3', '复核中', 'act', 3, { 动作: '人工复核', 队列: '3 条', 负责人: 'fujing' }),
+    kgNode('c4', '已入库', 'act', 3, { 动作: '签核入库', 条数: '1 条', 引用: 'feedback:1' })
+  ];
+  const edges = [
+    ['a1', 'r1', '由规则计算'], ['a1', 'r2', '由规则计算'], ['a2', 'r5', '由规则计算'], ['a3', 'r1', '由规则计算'],
+    ['a4', 'r3', '由规则计算'], ['a4', 'r4', '由规则计算'], ['a5', 'r2', '由规则计算'],
+    ['r1', 'f3', '命中'], ['r2', 'f5', '命中'], ['r3', 'f1', '命中'], ['r4', 'f2', '命中'],
+    ['r5', 'f4', '命中'], ['r5', 'f3', '命中'],
+    ['f1', 'c2', '处置'], ['f2', 'c1', '处置'], ['f3', 'c3', '处置'], ['f4', 'c3', '处置'],
+    ['f5', 'c2', '处置'], ['f1', 'c1', '触发']
+  ];
+  return {
+    cols: ['验收指标', '规则 / 口径', '核查发现', '处置'], nodes: nodes, edges: edges, defaultId: 'a4',
+    paths: [
+      { name: '错发 → 规则 → 拦截', ids: ['a4', 'r4', 'f2', 'c1'] },
+      { name: '完整率 → 分母口径 → 虚高偏差', ids: ['a1', 'r2', 'f5', 'c2'] },
+      { name: '建议 → 三要素 → 复核', ids: ['a2', 'r5', 'f4', 'c3'] }
+    ]
+  };
+}
+
+function buildKg(user) {
+  const r = user.role;
+  let g;
+  if (r === 'admin') g = kgAdmin();
+  else if (r === 'jiaowu') g = kgJiaowu();
+  else if (r === 'teacher') g = kgTeacher(user);
+  else if (r === 'mentor') g = kgMentor(user);
+  else g = kgAudit();
+  return Object.assign({}, g, KG_META[r] || {});
+}
+
+function kgTeaserHTML() {
+  const g = buildKg(state.user);
+  return '<div class="card kgTeaser" onclick="switchTab(\'kg\')"><div class="row" style="flex-wrap:nowrap">' +
+    '<div class="ic">◎</div>' +
+    '<div style="flex:1;min-width:0"><h3 style="margin:0">知识图谱 · ' + esc(g.title) + '</h3>' +
+    '<div class="sub" style="margin:3px 0 0">' + g.nodes.length + ' 个实体 · ' + g.edges.length + ' 条关系 · ' +
+    g.cols.length + ' 层：' + esc(g.cols.join(' → ')) + '</div></div>' +
+    '<span class="btn ghost small">打开图谱 →</span></div></div>';
+}
+
+function renderKg() {
+  const g = buildKg(state.user);
+  state.kg = g;
+  const W = 980, padX = 16, padTop = 44, padBot = 16, rowH = 66;
+  const counts = g.cols.map((_, i) => g.nodes.filter(n => n.col === i).length);
+  const maxC = Math.max.apply(null, counts);
+  const H = Math.max(392, padTop + padBot + maxC * rowH);
+  const colW = (W - padX * 2) / g.cols.length;
+  const pos = {};
+  g.nodes.forEach(n => {
+    const list = g.nodes.filter(x => x.col === n.col);
+    const idx = list.indexOf(n);
+    const cy = padTop + (H - padTop - padBot) * (idx + 0.5) / list.length;
+    const w = Math.min(colW - 12, Math.max(72, n.label.length * 12.6 + 24));
+    pos[n.id] = { x: padX + colW * (n.col + 0.5), y: cy, w: w };
+  });
+
+  const edgesSvg = g.edges.map(e => {
+    const a = pos[e[0]], b = pos[e[1]];
+    if (!a || !b) return '';
+    let d;
+    if (Math.abs(a.x - b.x) < 2) {
+      const x1 = a.x + a.w / 2, x2 = b.x + b.w / 2;
+      d = 'M' + x1 + ' ' + a.y + ' C' + (x1 + 30) + ' ' + a.y + ',' + (x2 + 30) + ' ' + b.y + ',' + x2 + ' ' + b.y;
+    } else {
+      const x1 = a.x + (b.x > a.x ? a.w / 2 : -a.w / 2);
+      const x2 = b.x + (b.x > a.x ? -b.w / 2 : b.w / 2);
+      const dx = (x2 - x1) * 0.42;
+      d = 'M' + x1 + ' ' + a.y + ' C' + (x1 + dx) + ' ' + a.y + ',' + (x2 - dx) + ' ' + b.y + ',' + x2 + ' ' + b.y;
+    }
+    return '<path class="kgEdge" data-s="' + e[0] + '" data-t="' + e[1] + '" d="' + d + '" fill="none" ' +
+      'stroke="#c3d3e6" stroke-width="1.2"><title>' + esc(e[2] || '关联') + '</title></path>';
+  }).join('');
+
+  const nodesSvg = g.nodes.map(n => {
+    const p = pos[n.id], c = KG_C[n.type] || '#5c6c82';
+    return '<g class="kgNode" data-id="' + n.id + '">' +
+      '<title>' + esc(n.label) + '（' + KG_T[n.type] + '）</title>' +
+      '<rect x="' + (p.x - p.w / 2) + '" y="' + (p.y - 19) + '" width="' + p.w + '" height="38" rx="9" ' +
+      'fill="' + c + '" fill-opacity="0.07" stroke="' + c + '" stroke-opacity="0.42"/>' +
+      '<text x="' + p.x + '" y="' + (p.y - 2) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#16202e">' + esc(n.label) + '</text>' +
+      '<text x="' + p.x + '" y="' + (p.y + 13) + '" text-anchor="middle" font-size="9.5" fill="#8496ab">' + esc(n.sub || KG_T[n.type]) + '</text>' +
+      '</g>';
+  }).join('');
+
+  const colsSvg = g.cols.map((name, i) =>
+    '<text class="kgCol" x="' + (padX + colW * (i + 0.5)) + '" y="22" text-anchor="middle">' + esc(name) + ' · ' + counts[i] + '</text>'
+  ).join('');
+  const seps = g.cols.slice(1).map((_, i) =>
+    '<line x1="' + (padX + colW * (i + 1)) + '" y1="34" x2="' + (padX + colW * (i + 1)) + '" y2="' + (H - 8) + '" stroke="#e6edf6" stroke-dasharray="3 5"/>'
+  ).join('');
+  const used = [];
+  g.nodes.forEach(n => { if (used.indexOf(n.type) < 0) used.push(n.type); });
+  const legend = used.map(t => '<span class="kgLg"><i style="background:' + (KG_C[t] || '#5c6c82') + '"></i>' + KG_T[t] + '</span>').join('');
+
+  const layerRows = g.cols.map((name, i) => {
+    const ns = g.nodes.filter(n => n.col === i);
+    const types = [];
+    ns.forEach(n => { if (types.indexOf(KG_T[n.type]) < 0) types.push(KG_T[n.type]); });
+    const ids = ns.map(n => n.id);
+    const rels = [];
+    g.edges.forEach(e => { if (ids.indexOf(e[0]) >= 0 && e[2] && rels.indexOf(e[2]) < 0) rels.push(e[2]); });
+    return '<tr><td><b>' + esc(name) + '</b></td><td class="mono">' + ns.length + '</td><td>' + esc(types.join(' / ')) + '</td>' +
+      '<td style="color:#42566e">' + esc(rels.join(' / ') || '—') + '</td>' +
+      '<td style="color:#42566e">' + esc((g.layerUse || [])[i] || '—') + '</td></tr>';
+  }).join('');
+
+  $('view').innerHTML =
+    '<div class="card"><div class="row"><div style="min-width:0">' +
+    '<h3 style="margin:0">' + esc(g.title) + '</h3>' +
+    '<div class="sub" style="margin:3px 0 0;max-width:760px">' + esc(g.purpose) + '</div></div>' +
+    '<div class="spacer"></div><span class="chip b">' + esc(state.user.roleName) + '</span>' +
+    '<span class="chip">' + g.nodes.length + ' 实体</span><span class="chip">' + g.edges.length + ' 关系</span>' +
+    '<span class="chip">' + g.cols.length + ' 层</span></div>' +
+
+    '<div class="kgWrap" style="margin-top:14px">' +
+    '<div class="kgCanvas">' +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(g.title) + '">' +
+    '<defs><pattern id="kgDots" width="18" height="18" patternUnits="userSpaceOnUse">' +
+    '<circle cx="1" cy="1" r="1" fill="#dbe4f0"/></pattern></defs>' +
+    '<rect width="' + W + '" height="' + H + '" fill="url(#kgDots)" opacity=".5"/>' +
+    seps + colsSvg + edgesSvg + nodesSvg + '</svg>' +
+    '<div class="kgLegend">' + legend + '<span class="kgLg" style="margin-left:auto;color:#93a3b8">箭头方向 = 业务方向 · 悬停高亮 · 点击实体查看属性</span></div>' +
+    '</div>' +
+    '<div class="kgSide">' +
+    '<div class="card kgDetail" id="kgDetail"></div>' +
+    '</div></div>' +
+
+    '<div class="card" style="margin-top:14px"><h3>典型路径</h3><div class="sub">任选一条链路，都能落到可回指的记录；点任意节点可跳转</div>' +
+    '<div class="kgPaths">' + g.paths.map(p => '<div class="kgPath"><div class="kp">' + esc(p.name) + '</div><div class="kpc">' +
+      p.ids.map(id => {
+        const n = g.nodes.find(x => x.id === id);
+        return n ? '<span class="kchip" data-id="' + id + '">' + esc(n.label) + '</span>' : '';
+      }).join('<i>→</i>') + '</div></div>').join('') + '</div>' +
+    '<div class="note" style="margin-top:10px">证据来源：' + esc(g.evidence) + '。同一套本体，按角色收敛：换一个账号登录，实体、关系与属性值都会随之变化。</div>' +
+    '</div>' +
+
+    '<div class="card"><h3>分层说明</h3><div class="sub">每层的实体规模、关系类型，以及在本角色下的实际用途</div>' +
+    '<table><thead><tr><th>层</th><th>实体数</th><th>实体类型</th><th>出边关系</th><th>本角色用途</th></tr></thead>' +
+    '<tbody>' + layerRows + '</tbody></table></div>';
+
+  bindKg();
+  kgPick(g.defaultId);
+}
+
+function bindKg() {
+  document.querySelectorAll('#view .kgNode').forEach(el => {
+    const id = el.getAttribute('data-id');
+    el.addEventListener('mouseenter', () => kgHover(id));
+    el.addEventListener('mouseleave', () => kgHover(null));
+    el.addEventListener('click', () => kgPick(id));
+  });
+  document.querySelectorAll('#view .kchip').forEach(el => {
+    el.addEventListener('click', () => kgPick(el.getAttribute('data-id')));
+  });
+}
+function kgHover(id) {
+  const g = state.kg; if (!g) return;
+  const near = {};
+  if (id) {
+    near[id] = 1;
+    g.edges.forEach(e => { if (e[0] === id) near[e[1]] = 1; if (e[1] === id) near[e[0]] = 1; });
+  }
+  document.querySelectorAll('#view .kgNode').forEach(el => {
+    const nid = el.getAttribute('data-id');
+    el.classList.toggle('dim', !!id && !near[nid]);
+  });
+  document.querySelectorAll('#view .kgEdge').forEach(el => {
+    const s = el.getAttribute('data-s'), t = el.getAttribute('data-t');
+    el.classList.toggle('dim', !!id && s !== id && t !== id);
+  });
+}
+function kgPick(id) {
+  const g = state.kg; if (!g) return;
+  const n = g.nodes.find(x => x.id === id);
+  if (!n) return;
+  state.kgSel = id;
+  document.querySelectorAll('#view .kgNode').forEach(el => el.classList.toggle('sel', el.getAttribute('data-id') === id));
+  const c = KG_C[n.type] || '#5c6c82';
+  const byId = x => g.nodes.find(y => y.id === x) || { label: x, type: 'data' };
+  const rels = [];
+  g.edges.forEach(e => {
+    if (e[0] === id) rels.push({ dir: 'out', e: e });
+    else if (e[1] === id) rels.push({ dir: 'in', e: e });
+  });
+  const relHtml = rels.length ? rels.map(r => {
+    const o = byId(r.dir === 'out' ? r.e[1] : r.e[0]);
+    return '<li data-id="' + o.id + '"><span class="ar">' + (r.dir === 'out' ? '→' : '←') + '</span>' +
+      '<span>' + esc(o.label) + '</span><span class="rl">' + esc(r.e[2] || '关联') + '</span></li>';
+  }).join('') : '<li class="kgEmpty">该实体在当前角色范围内没有可见关系</li>';
+
+  $('kgDetail').innerHTML =
+    '<div class="dh"><span class="dot" style="background:' + c + '"></span><b>' + esc(n.label) + '</b></div>' +
+    '<div class="row" style="gap:6px;margin:8px 0 11px">' +
+    '<span class="chip" style="color:' + c + ';border-color:' + c + '55;background:' + c + '12">' + KG_T[n.type] + '</span>' +
+    '<span class="chip">第 ' + (n.col + 1) + ' 层 · ' + esc(g.cols[n.col]) + '</span></div>' +
+    '<dl class="kv">' + Object.keys(n.attrs).map(k => '<dt>' + esc(k) + '</dt><dd>' + esc(n.attrs[k]) + '</dd>').join('') + '</dl>' +
+    '<div class="kgDSub">关联关系 · ' + rels.length + '</div><ul class="kgRels">' + relHtml + '</ul>' +
+    '<div class="note" style="margin-top:10px">证据：' + esc(g.evidence) + '</div>';
+
+  document.querySelectorAll('#view .kgRels li[data-id]').forEach(el => {
+    el.addEventListener('click', () => kgPick(el.getAttribute('data-id')));
+  });
 }
 
 /* ---------------- 知识库 ---------------- */
